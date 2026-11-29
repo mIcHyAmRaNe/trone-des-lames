@@ -9,7 +9,7 @@ import {
   setRkSession,
 } from '../../../lib/rk-session';
 
-const LOGIN_RE = /^[\p{L}\p{N} _-]+$/u;
+const LOGIN_RE = /^[\p{L}\p{N} ._-]+$/u;
 const CONFIG_ERROR = "La garde-robe n'est pas configurée (RK_USERNAME / RK_PASS).";
 
 export const GET: APIRoute = async ({ cookies, url }) => {

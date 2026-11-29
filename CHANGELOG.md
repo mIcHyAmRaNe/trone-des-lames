@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-29 — Garde-robe : pseudos avec points acceptés
+
+### Corrigé
+- Le validateur de pseudo (`LOGIN_RE`) refusait les points `.` : un personnage comme `Lily.esterne.ch` renvoyait `400 Identifiant invalide` au lieu de sa fiche. Le point est désormais autorisé, au même titre que lettres, chiffres, espaces, `_` et `-`.
+- Même correction dans la route de soumission (`src/pages/api/submissions.ts`) : un pseudo avec point peut maintenant être enregistré, pas seulement chargé.
+- Vérifié : `GET /api/garde-robe/fiche?login=Lily.esterne.ch` renvoie `200` avec la fiche du personnage. Les caractères dangereux (`/`, `@`) et la limite de 50 caractères restent rejetés.
+
 ## 2026-11-29 — Enrichissement : `RK_zIndexCalques.json` seule source
 
 ### Modifié

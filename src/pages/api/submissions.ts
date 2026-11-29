@@ -5,8 +5,8 @@ import { listSubmissions, createSubmission } from '../../lib/catalog-store.js';
 import type { SubmissionRequest, SubmissionError } from '../../lib/catalog-submit.js';
 import type { Lang } from '../../i18n/index.js';
 
-/** Même règle que la route `fiche` : lettres, chiffres, espaces, `_` et `-`. */
-const LOGIN_RE = /^[\p{L}\p{N} _-]+$/u;
+/** Même règle que la route `fiche` : lettres, chiffres, espaces, `.`, `_` et `-`. */
+const LOGIN_RE = /^[\p{L}\p{N} ._-]+$/u;
 
 function errorResponse(err: SubmissionError): Response {
   switch (err.error) {
