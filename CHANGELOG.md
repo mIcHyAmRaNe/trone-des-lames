@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29 — Garde-robe et admin : dates de fraîcheur et exports wiki disponibles
+
+### Corrigé
+- « Dernière mise à jour » et « Dernier passage wiki » affichaient `-` dans la garde-robe : le pipeline wiki n'écrivait ni `refreshedAt` ni `wikiUpdatedAt` dans `public/rk/catalog.json`. `catalog-merge-en.mjs` pose désormais les deux horodatages en même temps que `generatedAt`, au moment de la fusion qui suit les scans FR et EN.
+- Les onglets « Wiki FR » / « Wiki EN » de l'admin catalogue chargeaient `/rk/wiki-fr.json` et `/rk/wiki-en.json` : ces exports étaient générés localement mais jamais versionnés, donc absents du dépôt et 404 sur Vercel. Les deux fichiers sont maintenant committés et régénérés (`catalog:wiki:fr`, `catalog:wiki:en`).
+
+### Résultat
+- `public/rk/catalog.json` : 2 054 fiches, avec `generatedAt`, `refreshedAt` et `wikiUpdatedAt` renseignés.
+- `public/rk/wiki-fr.json` : 1 050 objets (980 avec CDN) ; `public/rk/wiki-en.json` : 1 277 objets (1 102 avec CDN).
+- `npm run build` et `node --test tests/wardrobe.test.ts` verts ; les trois fichiers sont bien présents dans `.vercel/output/static/rk/`.
+
 ## 2026-11-29 — Catalogue : blacklist de la panoplie du Renard de la Nuit et des Ratons laveurs avec un trésor
 
 ### Corrigé
