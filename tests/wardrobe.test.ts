@@ -129,6 +129,38 @@ import {
   console.log('✓ loadout + catégories');
 }
 
+// --- 4b. Fiche du jeu : idItem numérique -> id du catalogue
+{
+  const catalog = JSON.parse(readFileSync('public/rk/catalog.json', 'utf8')) as Catalog;
+  const items = catalog.sexes.M.filter((i) => i.nom);
+  const cape = items.find((i) => i.nom === 'capeOriental')!;
+  const chat = items.find((i) => i.nom === 'ChatMaineCoon')!;
+  assert.ok(cape.idItem && chat.idItem, 'objets de référence avec idItem de jeu');
+  const loadout = toLoadout(
+    [
+      { idItem: cape.idItem!, nom: cape.nom!, slot: cape.slot, declinaison: 0 },
+      { idItem: chat.idItem!, nom: chat.nom!, slot: chat.slot, declinaison: 0 },
+      { idItem: '999999', nom: 'inconnu', slot: 'Inconnu', declinaison: 0 },
+    ],
+    items,
+  );
+  assert.deepEqual(
+    entriesInCategory(loadout, 'Mantels').map((e) => e.idItem),
+    [cape.id],
+    'manteau de la fiche retrouvé dans le catalogue',
+  );
+  assert.deepEqual(
+    entriesInCategory(loadout, 'Familiers').map((e) => e.idItem),
+    [chat.id],
+    'familier de la fiche retrouvé dans le catalogue',
+  );
+  assert.equal(entriesInCategory(loadout, 'Autres')[0]?.idItem, '999999', 'objet hors catalogue conservé');
+  // Idempotence : un loadout déjà traduit (bouton Réinitialiser) reste intact.
+  const again = toLoadout(Object.values(loadout).flat(), items);
+  assert.deepEqual(again, loadout, 'traduction idempotente');
+  console.log('✓ fiche : idItem traduits en id catalogue');
+}
+
 // --- 5. Tri par catégorie
 {
   const items: CatalogItem[] = ['Zèbre', 'abeille', 'Castor'].map((nameFr, i) => ({

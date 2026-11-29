@@ -220,6 +220,7 @@ const SLOT_CATEGORY: Record<string, string> = {
   Echelle: 'Outils_echelle',
   Epee: 'Armes',
   Familier: 'Familiers',
+  Familiers: 'Familiers',
   FiletPeche: 'Outils_filet',
   Fond: 'Fonds',
   Gants: 'Gants',
@@ -240,6 +241,8 @@ const SLOT_CATEGORY: Record<string, string> = {
 };
 
 const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c.key, c.label]));
+/** Reverse map: French label -> category key (for fiche data that uses labels). */
+const LABEL_TO_CATEGORY_KEY = Object.fromEntries(CATEGORIES.map((c) => [c.label, c.key]));
 
 /** Libellés anglais des 30 catégories du jeu (mêmes clés, ordre inchangé). */
 const CATEGORY_LABELS_EN: Record<string, string> = {
@@ -286,8 +289,16 @@ const FAMILY_LABELS_EN: Record<string, string> = {
 
 /** Catégorie d'affichage d'un objet ou d'une entrée d'équipement. */
 export function categoryOf(item: { slot: string; slotGardeRobe?: string | null }): string {
-  if (item.slotGardeRobe && CATEGORY_LABELS[item.slotGardeRobe]) return item.slotGardeRobe;
-  return SLOT_CATEGORY[item.slot] ?? 'Autres';
+  const sg = item.slotGardeRobe;
+  if (sg) {
+    // Accepte clé (Mantels) ou libellé français (Manteaux)
+    if (CATEGORY_LABELS[sg]) return sg;
+    if (LABEL_TO_CATEGORY_KEY[sg]) return LABEL_TO_CATEGORY_KEY[sg];
+  }
+  // Accepte clé technique (Mantel) ou libellé français (Manteau)
+  if (SLOT_CATEGORY[item.slot]) return SLOT_CATEGORY[item.slot];
+  if (LABEL_TO_SLOT_KEY[item.slot]) return SLOT_CATEGORY[LABEL_TO_SLOT_KEY[item.slot]];
+  return 'Autres';
 }
 
 export function categoryLabel(key: string, lang: Lang = 'fr'): string {
@@ -350,6 +361,11 @@ const SLOT_LABELS: Record<string, string> = {
   Tablier: 'Tablier',
   Yeux: 'Yeux',
 };
+
+/** Reverse map: French slot label -> technical slot key (for fiche data that uses labels). */
+const LABEL_TO_SLOT_KEY = Object.fromEntries(
+  Object.entries(SLOT_LABELS).map(([k, v]) => [v, k]),
+);
 
 const SLOT_LABELS_EN: Record<string, string> = {
   Arme: 'Weapon',
@@ -654,12 +670,29 @@ export function entryFrom(item: CatalogItem, declinaison: number): EquipEntry {
   };
 }
 
-/** Tableau equipement -> lots par slot. */
-export function toLoadout(equipement: Partial<EquipEntry>[] = []): Loadout {
+/**
+ * Tableau equipement -> lots par slot. Le jeu identifie les objets portés par
+ * leur `idItem` numérique, le catalogue par son `id` (`wiki:…`) : sans traduction
+ * les sélecteurs ne retrouvent jamais l'objet porté. `items` (le catalogue du
+ * sexe de la fiche) permet cette traduction ; sans lui, les identifiants sont
+ * laissés tels quels.
+ */
+export function toLoadout(equipement: Partial<EquipEntry>[] = [], items: CatalogItem[] = []): Loadout {
+  const byGameId = new Map<string, CatalogItem[]>();
+  for (const it of items) {
+    if (!it.idItem) continue;
+    const bucket = byGameId.get(it.idItem);
+    if (bucket) bucket.push(it);
+    else byGameId.set(it.idItem, [it]);
+  }
   const out: Loadout = {};
   for (const e of equipement) {
     if (!e?.slot) continue;
-    (out[e.slot] ??= []).push(e as EquipEntry);
+    const candidates = byGameId.get(e.idItem ?? '') ?? [];
+    // Plusieurs variantes partagent parfois un idItem : le nom de la fiche départage.
+    const match = candidates.find((it) => it.nom === e.nom) ?? candidates[0];
+    const entry = { ...e, idItem: match?.id ?? e.idItem } as EquipEntry;
+    (out[entry.slot] ??= []).push(entry);
   }
   return out;
 }

@@ -769,7 +769,10 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
       sexe: sexeFiche,
       codeVisage: normalizeCodeVisage(parsed.codeVisage, sexeFiche),
     });
-    setLoadout(toLoadout(parsed.equipement));
+    // La fiche donne des idItem numériques, le catalogue des id `wiki:…` :
+    // traduire ici pour que les sélecteurs affichent les objets portés.
+    const ficheItems = (catalog?.sexes[sexeFiche] ?? []).filter((i) => i.nom);
+    setLoadout(toLoadout(parsed.equipement, ficheItems));
     setHover(null);
     const next = [parsed.login, ...seen.filter((s) => s !== parsed.login)].slice(0, 12);
     setSeen(next);
@@ -1256,7 +1259,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
                 </button>
                 <button
                   onClick={() => {
-                    setLoadout(toLoadout(avatar.equipement));
+                    setLoadout(toLoadout(avatar.equipement, items));
                     setHover(null);
                   }}
                   className={ghostSm + " flex-1"}

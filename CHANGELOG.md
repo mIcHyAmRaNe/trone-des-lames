@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 — Garde-robe : objets portés affichés dans les sélecteurs
+
+### Corrigé
+- Après le chargement d'une fiche, aucun champ react-select n'était rempli. Le jeu identifie les objets portés par leur `idItem` numérique (`900` = manteau oriental, `685` = chat du Maine…), alors que le catalogue utilise des ids `wiki:…` : `ItemPicker` ne trouvait jamais l'option correspondante.
+- `toLoadout()` traduit désormais l'`idItem` du jeu en id catalogue via le champ `idItem` du catalogue (départage par `nom` quand plusieurs variantes partagent un id). Appliqué au chargement de fiche et au bouton « Réinitialiser ».
+- `categoryOf()` accepte aussi les libellés français (`Manteau`, `Manteaux`, `Familiers`) en plus des clés techniques (`Mantel`, `Mantels`), pour les fiches qui les utilisent.
+- Vérifié avec `Harvey_V` : 17 objets sur 19 retrouvent leur option (manteau, 7 familiers, bijoux, armes, coiffure, barbe, fond). Les 2 autres sont les outils « échelle » et « barque », absents du catalogue.
+- Test ajouté dans `tests/wardrobe.test.ts` (traduction des ids + idempotence). `node tests/wardrobe.test.ts` et `npm run build` verts.
+
 ## 2026-11-29 — Garde-robe : pseudos avec points acceptés
 
 ### Corrigé
