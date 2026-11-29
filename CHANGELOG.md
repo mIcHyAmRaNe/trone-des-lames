@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-29 — Garde-robe : en-tête réduit, carte portrait toujours visible
+
+### Modifié
+- En-tête de `/garde-robe` réduit au minimum : `py-14` → `py-4`, paragraphe d'introduction supprimé (avec les clés `lead` FR/EN devenues inutiles). L'eyebrow, le titre et le filet doré restent, pour laisser la place à la cabine d'essayage.
+- Seule la carte portrait (`card-dark texture-noise`) reste flottante pendant le défilement des objets. Le formulaire de chargement de fiche défile normalement et la barre de filtres n'est plus collante (`sticky top-16 z-20` retiré).
+
+### Corrigé
+- La carte portait bien `sticky`, mais restait en bas de sa colonne : `.texture-noise{position:relative}` est généré après `.sticky{position:sticky}` avec la même spécificité, donc `relative` gagnait. La carte utilise désormais `sticky!` (`position:sticky!important` en Tailwind v4), prioritaire quel que soit l'ordre des utilitaires.
+
+### Résultat
+- `npm run build` et `node --test tests/wardrobe.test.ts` verts.
+- Limite connue : en layout une colonne (mobile), la carte occupe sa propre ligne de grille au-dessus des objets, donc elle sort de l'écran au défilement de la liste. Le comportement flottant ne tient que sur le layout deux colonnes (`lg`).
+
 ## 2026-11-29 — Garde-robe et admin : dates de fraîcheur et exports wiki disponibles
 
 ### Corrigé

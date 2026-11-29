@@ -1163,11 +1163,10 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
       {/* Sans items-start : les deux colonnes s'étirent à la hauteur de la
           rangée, sinon l'élément collant n'a aucune course de défilement. */}
       <div className="min-h-[calc(100vh-5rem)] grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
-        {/* Colonne côté portrait : formulaire de chargement en haut (sticky),
-            puis la carte portrait en dessous. */}
+        {/* Colonne côté portrait : le formulaire défile normalement, seule la
+            carte portrait reste collante pour garder le visuel sous les yeux. */}
         <div className="min-w-0 lg:min-h-[calc(100vh-5rem)]">
-          <div className="lg:sticky lg:top-20 lg:z-10">
-            {/* Formulaire de chargement fiche — en haut, toujours visible */}
+            {/* Formulaire de chargement fiche */}
             <form
               className="card-dark texture-noise p-4 mb-4"
               onSubmit={(e) => {
@@ -1204,8 +1203,8 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
               </p>
             </form>
 
-            {/* Portrait — en dessous du formulaire */}
-            <div className="card-dark texture-noise relative p-4">
+            {/* Portrait — collant : reste visible pendant le défilement des items */}
+            <div className="card-dark texture-noise p-4 sticky! top-20 z-10">
               <div className="flex items-center justify-between gap-2">
                 <h2
                   className="truncate font-display text-lg font-bold tracking-[0.05em] text-parchment"
@@ -1273,17 +1272,15 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
             </p>
           </div>
 
-          </div>
-
         {/* ---------------------------------------------------- colonne */}
         <div className="min-w-0">
-          {/* Barre collante unique : familles + recherche (+ puces de
-              catégorie pour les familles larges), sous l'en-tête. Les menus
-              react-select sont portés dans document.body en z-70 : ils
-              passent au-dessus de cette barre (z-20). */}
+          {/* Familles + recherche (+ puces de catégorie pour les familles
+              larges). La barre défile avec la page : seule la carte portrait
+              reste flottante. Les menus react-select sont portés dans
+              document.body en z-70, ils passent au-dessus de cette barre. */}
           <div
             ref={barRef}
-            className="sticky top-16 z-20 mb-4 min-h-fit border border-gold/15 bg-ink/90 p-3 backdrop-blur-md"
+            className="mb-4 min-h-fit border border-gold/15 bg-ink/90 p-3 backdrop-blur-md"
           >
             <div className="flex flex-col gap-2.5 lg:flex-row lg:items-start lg:gap-4">
               <input
