@@ -1,45 +1,3082 @@
 {
-  "generatedAt": "2026-11-18T10:41:17.887Z",
+  "generatedAt": "2026-11-29T13:57:43.420Z",
   "source": "https://wiki.renaissancekingdoms.com/fr/V%C3%AAtement",
   "catalog": {
-    "generatedAt": "2026-10-05T14:07:27.714Z",
-    "refreshedAt": "2026-11-18T10:41:17.880Z"
+    "generatedAt": "2026-11-29T13:36:09.125Z"
   },
   "counts": {
-    "wikiItems": 1002,
+    "wikiItems": 1005,
     "tables": 16,
-    "itemSexPairs": 1938,
-    "resolvedByAsset": 1239,
-    "resolvedByName": 697,
+    "itemSexPairs": 1944,
+    "resolvedByAsset": 1389,
+    "resolvedByName": 469,
     "crossSex": 0,
-    "gaps": 0,
+    "gaps": 76,
     "probable": 0,
-    "namedOnly": 2
+    "namedOnly": 10
   },
-  "gaps": [],
+  "gaps": [
+    {
+      "title": "Chevalier - 2",
+      "name": "La panoplie 'Chevalier'",
+      "section": "I.b CASQUES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "botteMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "casqueMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "casqueMetal",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "plastronMetal",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Chevalier - 2",
+      "name": "La panoplie 'Chevalier'",
+      "section": "I.b CASQUES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "botteMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "casqueMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "casqueMetal",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "plastronMetal",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Fête - 2",
+      "name": "La panoplie 'Fête'",
+      "section": "III.a BRAIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "collant",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "masqueLoup_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "masqueLoup",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "vesteArlequin",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Fête - 2",
+      "name": "La panoplie 'Fête'",
+      "section": "III.a BRAIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "collant",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "masqueLoup_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "masqueLoup",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "vesteArlequin",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Garde - 3",
+      "name": "La panoplie 'Garde'",
+      "section": "III.a BRAIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "cuissardeMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "maille",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Garde - 3",
+      "name": "La panoplie 'Garde'",
+      "section": "III.a BRAIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "cuissardeMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "maille",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Chevalier - 3",
+      "name": "La panoplie 'Chevalier'",
+      "section": "IV.a CHAUSSURES :",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "botteMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "casqueMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "casqueMetal",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "plastronMetal",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Chevalier - 3",
+      "name": "La panoplie 'Chevalier'",
+      "section": "IV.a CHAUSSURES :",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "botteMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "casqueMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "casqueMetal",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "plastronMetal",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Bâton",
+      "name": "Le manche, appelé aussi bâton,",
+      "section": "VIII. ARMES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "baton",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Bâton",
+      "name": "Le manche, appelé aussi bâton,",
+      "section": "VIII. ARMES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "baton",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Chevalier - 1",
+      "name": "La panoplie 'Chevalier'",
+      "section": "X.b MANTELS",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "botteMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "casqueMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "casqueMetal",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "plastronMetal",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Chevalier - 1",
+      "name": "La panoplie 'Chevalier'",
+      "section": "X.b MANTELS",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "botteMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "casqueMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "casqueMetal",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "plastronMetal",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Belle noblesse par Jenifael..luna",
+      "name": "La belle noblesse par Jenifael..luna",
+      "section": "X.b MANTELS",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours13",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Fête - 1",
+      "name": "La panoplie 'Fête'",
+      "section": "XI.a BUSTIERS",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "collant",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "masqueLoup_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "masqueLoup",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "vesteArlequin",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Fête - 1",
+      "name": "La panoplie 'Fête'",
+      "section": "XI.a BUSTIERS",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "collant",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "masqueLoup_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "masqueLoup",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "vesteArlequin",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Garde - 1",
+      "name": "La panoplie 'Garde'",
+      "section": "XI.b CHEMISES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "cuissardeMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "maille",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Garde - 1",
+      "name": "La panoplie 'Garde'",
+      "section": "XI.b CHEMISES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "cuissardeMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "maille",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Bretteur par Folichon",
+      "name": "La panoplie bretteur par Folichon",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours4",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Chasseur par Elizabelle des Doigts d'Or",
+      "name": "La panoplie Chasseur par Elizabelle des Doigts d'Or",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours8_p0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours8_p1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours8_p2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours8_p3",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours8_p4",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Chemins frondeurs par Sorianne",
+      "name": "La panoplie Chemins frondeurs par Sorianne",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours9",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "En rouge aux doigts d’Or par Imagine",
+      "name": "La panoplie en rouge aux doigts d'or par Imagine",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours16_m0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours16_m0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "concours16_m0",
+          "decl": 2
+        }
+      ]
+    },
+    {
+      "title": "Gardienne d’oies par Aemilia",
+      "name": "La gardienne d'oie par Aemilia",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours6",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours6",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Highland's Spirit par .Lilith",
+      "name": "Highland's spirit par .Lilith",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours11",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Homme au loup par Gwenn.",
+      "name": "La panoplie homme au loup par Gwenn.",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours12",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "La Navigatrice par Lu bu",
+      "name": "La panoplie la navigatrice par Lu_bu",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours15",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours15",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Le Garde de Nuit par Anaon",
+      "name": "Le garde de nuit par Anaon",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours10_m0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m0",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m0",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m1",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "concours10_m2",
+          "decl": 2
+        }
+      ]
+    },
+    {
+      "title": "Marchand par DragothAr",
+      "name": "La panoplie marchand par DragothAr",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours7",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Margaret par ElissaKarminakria",
+      "name": "La panoplie Margaret par ElissaKarminakria",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours1_p0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p3",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours1_p4",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Artiste itinerant",
+      "name": "La panoplie Artiste itinérant",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "tenueArtisteItinerant_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueArtisteItinerant_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueArtisteItinerant_d3",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueArtisteItinerant_d4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueArtisteItinerant",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Artiste itinerant",
+      "name": "La panoplie Artiste itinérant",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "tenueArtisteItinerant_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueArtisteItinerant_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueArtisteItinerant_d3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueArtisteItinerant_d4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueArtisteItinerant",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Bucheron",
+      "name": "La panoplie Bucheron",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 3
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_m0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_m0",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_m0",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBucheron_m0",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Bucheron",
+      "name": "La panoplie Bucheron",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_d1_m0",
+          "decl": 3
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_m0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_m0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_m0",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBucheron_m0",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Carnaval de Venise",
+      "name": "La panoplie Carnaval de Venise",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "panoplieVenise",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Carnaval de Venise",
+      "name": "La panoplie Carnaval de Venise",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "panoplieVenise",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Cueillette campagnarde",
+      "name": "La panoplie Cueillette campagnarde",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "tenueCueillette_d1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueCueillette_d2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueCueillette_d3",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueCueillette_d4",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueCueillette_d5",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueCueillette",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueCueillette",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Cueillette campagnarde",
+      "name": "La panoplie Cueillette campagnarde",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d3",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d4",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d5",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette_d5",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueCueillette",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie de la Cour",
+      "name": "La panoplie de la Cour",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "JDO2018_panoplie",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "JDO2018_panoplie_rouge",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "JDO2018_panoplie_d4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "JDO2018_panoplie_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "JDO2018_panoplie_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "JDO2018_panoplie_d3",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie de la Cour",
+      "name": "La panoplie de la Cour",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "JDO2018_panoplie",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "JDO2018_panoplie_rouge",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "JDO2018_panoplie_d4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "JDO2018_panoplie_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "JDO2018_panoplie_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "JDO2018_panoplie_d3",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie de Mercenaire",
+      "name": "La panoplie de mercenaire",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d3",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d3",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d3",
+          "decl": 3
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d1",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d1",
+          "decl": 3
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d2",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d2",
+          "decl": 3
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d4",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d4",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "panoplieDeMercenaire_d4",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie de Mercenaire",
+      "name": "La panoplie de mercenaire",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d1",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d1",
+          "decl": 3
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d2",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d2",
+          "decl": 3
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d4",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d4",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "panoplieDeMercenaire_d4",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie du Grand Argentier",
+      "name": "La panoplie du Grand Argentier",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "tenueGoT_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueGoT_d1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueGoT_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueGoT_d2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueGoT",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueGoT",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie du Grand Argentier",
+      "name": "La panoplie du Grand Argentier",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "tenueGoT_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueGoT_d1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueGoT_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueGoT_d2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueGoT",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueGoT",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie du Maître Queux",
+      "name": "La panoplie du Maître Queux",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "panopliePaques2020_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panopliePaques2020_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panopliePaques2020_d3",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panopliePaques2020_d4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panopliePaques2020_d5",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panopliePaques2020",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie du Maître Queux",
+      "name": "La panoplie du Maître Queux",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "panopliePaques2020_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panopliePaques2020_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panopliePaques2020_d3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panopliePaques2020_d4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panopliePaques2020_d5",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panopliePaques2020",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Gueule de Bois à l'irlandaise",
+      "name": "La panoplie Gueule de Bois",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "stPatrick_panoplie",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Gueule de Bois à l'irlandaise",
+      "name": "La panoplie Gueule de Bois",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "stPatrick_panoplie",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Honneur du Duelliste",
+      "name": "La panoplie Honneur du Duelliste",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "Panoplie_Duelliste_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "Panoplie_Duelliste_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "Panoplie_Duelliste_d3",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "Panoplie_Duelliste_d4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "Panoplie_Duelliste",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Honneur du Duelliste",
+      "name": "La panoplie Honneur du Duelliste",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "Panoplie_Duelliste_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "Panoplie_Duelliste_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "Panoplie_Duelliste_d3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "Panoplie_Duelliste_d4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "Panoplie_Duelliste",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Manteau Spectral",
+      "name": "La panoplie manteau spectral",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d1",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d1",
+          "decl": 3
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d2",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale_d2",
+          "decl": 3
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "tenueSpectrale",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Manteau Spectral",
+      "name": "La panoplie manteau spectral",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d1",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d1",
+          "decl": 3
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d2",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale_d2",
+          "decl": 3
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "tenueSpectrale",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie nuit romantique",
+      "name": "La panoplie nuit romantique",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "sousVetementsRose",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie nuit romantique",
+      "name": "La panoplie nuit romantique",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "sousVetementsRose",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie orientale",
+      "name": "La panoplie orientale",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "alexandrie",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "alexandrie",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie orientale",
+      "name": "La panoplie orientale",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "alexandrie",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "alexandrie",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Pompe Impériale",
+      "name": "La panoplie Pompe Impériale",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "PanoplieBambara2019_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBambara2019_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBambara2019_d3",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBambara2019_d4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieBambara2019",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Pompe Impériale",
+      "name": "La panoplie Pompe Impériale",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "PanoplieBambara2019_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBambara2019_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBambara2019_d3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBambara2019_d4",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieBambara2019",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Raptor Master",
+      "name": "La panoplie Raptor Master",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "PanoplieRaptorMaster",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieRaptorMaster",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieRaptorMaster",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "PanoplieRaptorMaster",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Panoplie Raptor Master",
+      "name": "La panoplie Raptor Master",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "PanoplieRaptorMaster",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieRaptorMaster",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieRaptorMaster",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "PanoplieRaptorMaster",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Paonoplie",
+      "name": "La paonoplie",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "robePaon",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "robePaon_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "robePaon_d2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "robePaon_d3",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Paonoplie",
+      "name": "La paonoplie",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "robePaon",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "robePaon_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "robePaon_d2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "robePaon_d3",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Parure orgiaque des Ménades",
+      "name": "La parure orgiaque des Ménades",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "panoplieAnteboulasse_d9",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "panoplieAnteboulasse_d9",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "panoplieAnteboulasse_d9",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "panoplieAnteboulasse_d9",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Parure orgiaque des Ménades",
+      "name": "La parure orgiaque des Ménades",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d5",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d5",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d5",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d5",
+          "decl": 3
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d0",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "panoplieAnteboulasse_d0",
+          "decl": 3
+        }
+      ]
+    },
+    {
+      "title": "Robe XV par Grayne",
+      "name": "La panoplie rove XV par Grayne",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours3",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Rose par Sorianne",
+      "name": "La panoplie Rose par Sorianne",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours14_p0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours14_p1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours14_p2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours14_p3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours14_p4",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Tenue d’hiver de Sibérie",
+      "name": "La tenue d'hiver de Sibérie",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "polaire",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "polaire",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Tenue d’hiver de Sibérie",
+      "name": "La tenue d'hiver de Sibérie",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "polaire",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "polaire",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Tenue de bal",
+      "name": "La tenue de bal",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d3",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d3",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d4",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d4",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree_d5",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "tenueSoiree",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Tenue de bal",
+      "name": "La tenue de bal",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "tenueSoiree_d1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSoiree_d2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSoiree_d3",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSoiree_d4",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSoiree_d5",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "tenueSoiree",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Tenue du Pêcheur",
+      "name": "La tenue du Pêcheur",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "PanopliePecheur",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "PanopliePecheur",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "Tenue du Pêcheur",
+      "name": "La tenue du Pêcheur",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "PanopliePecheur",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "PanopliePecheur",
+          "decl": 1
+        }
+      ]
+    },
+    {
+      "title": "The Swordsman par Asdrubell",
+      "name": "La panoplie The Swordsman par Asdrubell",
+      "section": "XII. PANOPLIES",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "concours2",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Tisseuse de galons par ElissaKarminakria",
+      "name": "La panoplie tisseuse de galons par ElissaKarminakria",
+      "section": "XII. PANOPLIES",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "concours5_p0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours5_p1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours5_p2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours5_p3",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "concours5_p4",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Garde - 2",
+      "name": "La panoplie 'Garde'",
+      "section": "XIII.a GANTS",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "cuissardeMetal",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m0",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m1",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 1
+        },
+        {
+          "sex": "M",
+          "base": "gantMetal_m2",
+          "decl": 2
+        },
+        {
+          "sex": "M",
+          "base": "maille",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Garde - 2",
+      "name": "La panoplie 'Garde'",
+      "section": "XIII.a GANTS",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "cuissardeMetal",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m0",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m1",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 1
+        },
+        {
+          "sex": "F",
+          "base": "gantMetal_m2",
+          "decl": 2
+        },
+        {
+          "sex": "F",
+          "base": "maille",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Fête - 3",
+      "name": "La panoplie 'Fête'",
+      "section": "XIII.b YEUX",
+      "sex": "M",
+      "assets": [
+        {
+          "sex": "M",
+          "base": "collant",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "masqueLoup_d1",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "masqueLoup",
+          "decl": 0
+        },
+        {
+          "sex": "M",
+          "base": "vesteArlequin",
+          "decl": 0
+        }
+      ]
+    },
+    {
+      "title": "Fête - 3",
+      "name": "La panoplie 'Fête'",
+      "section": "XIII.b YEUX",
+      "sex": "F",
+      "assets": [
+        {
+          "sex": "F",
+          "base": "collant",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "masqueLoup_d1",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "masqueLoup",
+          "decl": 0
+        },
+        {
+          "sex": "F",
+          "base": "vesteArlequin",
+          "decl": 0
+        }
+      ]
+    }
+  ],
   "crossSex": [],
   "probable": [],
   "namedOnly": [
     {
-      "title": "Chemise de l'Abeilleur",
-      "name": "La Chemise de l'Abeilleur",
-      "nameEn": "Honey Farmer's Shirt",
-      "section": "XI.b CHEMISES",
-      "sex": "F",
-      "genre": "pour homme",
-      "emplacement": "XI.b : Chemises",
+      "title": "L'Ultime Missive",
+      "name": "L'Ultime Missive",
+      "nameEn": "The Final Missive",
+      "section": "VIII. ARMES",
+      "sex": "M",
+      "genre": null,
+      "emplacement": "VIII. : Armes",
       "missingPage": false
     },
     {
-      "title": "Léine celtique",
-      "name": "Le Léine celtique",
-      "nameEn": "Celtic léine",
-      "section": "XI.b CHEMISES",
+      "title": "L'Ultime Missive",
+      "name": "L'Ultime Missive",
+      "nameEn": "The Final Missive",
+      "section": "VIII. ARMES",
       "sex": "F",
-      "genre": "pour homme",
-      "emplacement": "XI.b. : Chemises",
+      "genre": null,
+      "emplacement": "VIII. : Armes",
+      "missingPage": false
+    },
+    {
+      "title": "Grande échelle",
+      "name": "La grande échelle",
+      "nameEn": "Large ladder",
+      "section": "XVI.a ECHELLES",
+      "sex": "M",
+      "genre": null,
+      "emplacement": "XVI.a Échelles",
+      "missingPage": false
+    },
+    {
+      "title": "Grande échelle",
+      "name": "La grande échelle",
+      "nameEn": "Large ladder",
+      "section": "XVI.a ECHELLES",
+      "sex": "F",
+      "genre": null,
+      "emplacement": "XVI.a Échelles",
+      "missingPage": false
+    },
+    {
+      "title": "Petite échelle",
+      "name": "La petite échelle",
+      "nameEn": "Small ladder",
+      "section": "XVI.a ECHELLES",
+      "sex": "M",
+      "genre": null,
+      "emplacement": "XVI.a Échelles",
+      "missingPage": false
+    },
+    {
+      "title": "Petite échelle",
+      "name": "La petite échelle",
+      "nameEn": "Small ladder",
+      "section": "XVI.a ECHELLES",
+      "sex": "F",
+      "genre": null,
+      "emplacement": "XVI.a Échelles",
+      "missingPage": false
+    },
+    {
+      "title": "Filet de pêche",
+      "name": "Le filet de pêche",
+      "nameEn": "Fishing net",
+      "section": "XVI.b FILET",
+      "sex": "M",
+      "genre": null,
+      "emplacement": "XVI.b. : Filet",
+      "missingPage": false
+    },
+    {
+      "title": "Filet de pêche",
+      "name": "Le filet de pêche",
+      "nameEn": "Fishing net",
+      "section": "XVI.b FILET",
+      "sex": "F",
+      "genre": null,
+      "emplacement": "XVI.b. : Filet",
+      "missingPage": false
+    },
+    {
+      "title": "Barque",
+      "name": "La barque",
+      "nameEn": "Boat",
+      "section": "XVI.c BARQUE",
+      "sex": "M",
+      "genre": null,
+      "emplacement": "XVI.c. : Barques",
+      "missingPage": false
+    },
+    {
+      "title": "Barque",
+      "name": "La barque",
+      "nameEn": "Boat",
+      "section": "XVI.c BARQUE",
+      "sex": "F",
+      "genre": null,
+      "emplacement": "XVI.c. : Barques",
       "missingPage": false
     }
   ],
-  "unknownAssets": []
+  "unknownAssets": [
+    {
+      "base": "bottemetal",
+      "raw": "botteMetal",
+      "sex": "M",
+      "item": "Chevalier - 2"
+    },
+    {
+      "base": "casquemetal",
+      "raw": "casqueMetal",
+      "sex": "M",
+      "item": "Chevalier - 2"
+    },
+    {
+      "base": "plastronmetal",
+      "raw": "plastronMetal",
+      "sex": "M",
+      "item": "Chevalier - 2"
+    },
+    {
+      "base": "bottemetal",
+      "raw": "botteMetal",
+      "sex": "F",
+      "item": "Chevalier - 2"
+    },
+    {
+      "base": "casquemetal",
+      "raw": "casqueMetal",
+      "sex": "F",
+      "item": "Chevalier - 2"
+    },
+    {
+      "base": "plastronmetal",
+      "raw": "plastronMetal",
+      "sex": "F",
+      "item": "Chevalier - 2"
+    },
+    {
+      "base": "collant",
+      "raw": "collant",
+      "sex": "M",
+      "item": "Fête - 2"
+    },
+    {
+      "base": "masqueloup",
+      "raw": "masqueLoup_d1",
+      "sex": "M",
+      "item": "Fête - 2"
+    },
+    {
+      "base": "vestearlequin",
+      "raw": "vesteArlequin",
+      "sex": "M",
+      "item": "Fête - 2"
+    },
+    {
+      "base": "collant",
+      "raw": "collant",
+      "sex": "F",
+      "item": "Fête - 2"
+    },
+    {
+      "base": "masqueloup",
+      "raw": "masqueLoup_d1",
+      "sex": "F",
+      "item": "Fête - 2"
+    },
+    {
+      "base": "vestearlequin",
+      "raw": "vesteArlequin",
+      "sex": "F",
+      "item": "Fête - 2"
+    },
+    {
+      "base": "cuissardemetal",
+      "raw": "cuissardeMetal",
+      "sex": "M",
+      "item": "Garde - 3"
+    },
+    {
+      "base": "gantmetal",
+      "raw": "gantMetal_m0",
+      "sex": "M",
+      "item": "Garde - 3"
+    },
+    {
+      "base": "maille",
+      "raw": "maille",
+      "sex": "M",
+      "item": "Garde - 3"
+    },
+    {
+      "base": "cuissardemetal",
+      "raw": "cuissardeMetal",
+      "sex": "F",
+      "item": "Garde - 3"
+    },
+    {
+      "base": "gantmetal",
+      "raw": "gantMetal_m0",
+      "sex": "F",
+      "item": "Garde - 3"
+    },
+    {
+      "base": "maille",
+      "raw": "maille",
+      "sex": "F",
+      "item": "Garde - 3"
+    },
+    {
+      "base": "baton",
+      "raw": "baton",
+      "sex": "M",
+      "item": "Bâton"
+    },
+    {
+      "base": "baton",
+      "raw": "baton",
+      "sex": "F",
+      "item": "Bâton"
+    },
+    {
+      "base": "concours13",
+      "raw": "concours13",
+      "sex": "F",
+      "item": "Panoplie Belle noblesse par Jenifael..luna"
+    },
+    {
+      "base": "tenueartisteitinerant",
+      "raw": "tenueArtisteItinerant_d1",
+      "sex": "M",
+      "item": "Panoplie Artiste itinerant"
+    },
+    {
+      "base": "tenueartisteitinerant",
+      "raw": "tenueArtisteItinerant_d1",
+      "sex": "F",
+      "item": "Panoplie Artiste itinerant"
+    },
+    {
+      "base": "panopliebucheron",
+      "raw": "PanoplieBucheron_d1_m0",
+      "sex": "M",
+      "item": "Panoplie Bucheron"
+    },
+    {
+      "base": "panopliebucheron",
+      "raw": "PanoplieBucheron_d1_m0",
+      "sex": "F",
+      "item": "Panoplie Bucheron"
+    },
+    {
+      "base": "panoplievenise",
+      "raw": "panoplieVenise",
+      "sex": "M",
+      "item": "Panoplie Carnaval de Venise"
+    },
+    {
+      "base": "panoplievenise",
+      "raw": "panoplieVenise",
+      "sex": "F",
+      "item": "Panoplie Carnaval de Venise"
+    },
+    {
+      "base": "tenuecueillette",
+      "raw": "tenueCueillette_d1",
+      "sex": "M",
+      "item": "Panoplie Cueillette campagnarde"
+    },
+    {
+      "base": "tenuecueillette",
+      "raw": "tenueCueillette_d1",
+      "sex": "F",
+      "item": "Panoplie Cueillette campagnarde"
+    },
+    {
+      "base": "jdo2018_panoplie",
+      "raw": "JDO2018_panoplie",
+      "sex": "M",
+      "item": "Panoplie de la Cour"
+    },
+    {
+      "base": "jdo2018_panoplie_rouge",
+      "raw": "JDO2018_panoplie_rouge",
+      "sex": "M",
+      "item": "Panoplie de la Cour"
+    },
+    {
+      "base": "jdo2018_panoplie",
+      "raw": "JDO2018_panoplie",
+      "sex": "F",
+      "item": "Panoplie de la Cour"
+    },
+    {
+      "base": "jdo2018_panoplie_rouge",
+      "raw": "JDO2018_panoplie_rouge",
+      "sex": "F",
+      "item": "Panoplie de la Cour"
+    },
+    {
+      "base": "panopliedemercenaire",
+      "raw": "panoplieDeMercenaire",
+      "sex": "M",
+      "item": "Panoplie de Mercenaire"
+    },
+    {
+      "base": "panopliedemercenaire",
+      "raw": "panoplieDeMercenaire",
+      "sex": "F",
+      "item": "Panoplie de Mercenaire"
+    },
+    {
+      "base": "tenuegot",
+      "raw": "tenueGoT_d1",
+      "sex": "M",
+      "item": "Panoplie du Grand Argentier"
+    },
+    {
+      "base": "tenuegot",
+      "raw": "tenueGoT_d1",
+      "sex": "F",
+      "item": "Panoplie du Grand Argentier"
+    },
+    {
+      "base": "panopliepaques2020",
+      "raw": "panopliePaques2020_d1",
+      "sex": "M",
+      "item": "Panoplie du Maître Queux"
+    },
+    {
+      "base": "panopliepaques2020",
+      "raw": "panopliePaques2020_d1",
+      "sex": "F",
+      "item": "Panoplie du Maître Queux"
+    },
+    {
+      "base": "stpatrick_panoplie",
+      "raw": "stPatrick_panoplie",
+      "sex": "M",
+      "item": "Panoplie Gueule de Bois à l'irlandaise"
+    },
+    {
+      "base": "stpatrick_panoplie",
+      "raw": "stPatrick_panoplie",
+      "sex": "F",
+      "item": "Panoplie Gueule de Bois à l'irlandaise"
+    },
+    {
+      "base": "panoplie_duelliste",
+      "raw": "Panoplie_Duelliste_d1",
+      "sex": "M",
+      "item": "Panoplie Honneur du Duelliste"
+    },
+    {
+      "base": "panoplie_duelliste",
+      "raw": "Panoplie_Duelliste_d1",
+      "sex": "F",
+      "item": "Panoplie Honneur du Duelliste"
+    },
+    {
+      "base": "tenuespectrale",
+      "raw": "tenueSpectrale_d1",
+      "sex": "M",
+      "item": "Panoplie Manteau Spectral"
+    },
+    {
+      "base": "tenuespectrale",
+      "raw": "tenueSpectrale_d1",
+      "sex": "F",
+      "item": "Panoplie Manteau Spectral"
+    },
+    {
+      "base": "sousvetementsrose",
+      "raw": "sousVetementsRose",
+      "sex": "M",
+      "item": "Panoplie nuit romantique"
+    },
+    {
+      "base": "sousvetementsrose",
+      "raw": "sousVetementsRose",
+      "sex": "F",
+      "item": "Panoplie nuit romantique"
+    },
+    {
+      "base": "alexandrie",
+      "raw": "alexandrie",
+      "sex": "M",
+      "item": "Panoplie orientale"
+    },
+    {
+      "base": "alexandrie",
+      "raw": "alexandrie",
+      "sex": "F",
+      "item": "Panoplie orientale"
+    },
+    {
+      "base": "panopliebambara2019",
+      "raw": "PanoplieBambara2019_d1",
+      "sex": "M",
+      "item": "Panoplie Pompe Impériale"
+    },
+    {
+      "base": "panopliebambara2019",
+      "raw": "PanoplieBambara2019_d1",
+      "sex": "F",
+      "item": "Panoplie Pompe Impériale"
+    },
+    {
+      "base": "panoplieraptormaster",
+      "raw": "PanoplieRaptorMaster",
+      "sex": "M",
+      "item": "Panoplie Raptor Master"
+    },
+    {
+      "base": "panoplieraptormaster",
+      "raw": "PanoplieRaptorMaster",
+      "sex": "F",
+      "item": "Panoplie Raptor Master"
+    },
+    {
+      "base": "robepaon",
+      "raw": "robePaon",
+      "sex": "M",
+      "item": "Paonoplie"
+    },
+    {
+      "base": "robepaon",
+      "raw": "robePaon",
+      "sex": "F",
+      "item": "Paonoplie"
+    },
+    {
+      "base": "panoplieanteboulasse",
+      "raw": "panoplieAnteboulasse_d9",
+      "sex": "M",
+      "item": "Parure orgiaque des Ménades"
+    },
+    {
+      "base": "panoplieanteboulasse",
+      "raw": "panoplieAnteboulasse_d5",
+      "sex": "F",
+      "item": "Parure orgiaque des Ménades"
+    },
+    {
+      "base": "tenuesoiree",
+      "raw": "tenueSoiree_d1",
+      "sex": "M",
+      "item": "Tenue de bal"
+    },
+    {
+      "base": "tenuesoiree",
+      "raw": "tenueSoiree_d1",
+      "sex": "F",
+      "item": "Tenue de bal"
+    },
+    {
+      "base": "polaire",
+      "raw": "polaire",
+      "sex": "M",
+      "item": "Tenue d’hiver de Sibérie"
+    },
+    {
+      "base": "polaire",
+      "raw": "polaire",
+      "sex": "F",
+      "item": "Tenue d’hiver de Sibérie"
+    },
+    {
+      "base": "panopliepecheur",
+      "raw": "PanopliePecheur",
+      "sex": "M",
+      "item": "Tenue du Pêcheur"
+    },
+    {
+      "base": "panopliepecheur",
+      "raw": "PanopliePecheur",
+      "sex": "F",
+      "item": "Tenue du Pêcheur"
+    },
+    {
+      "base": "concours16",
+      "raw": "concours16_m0",
+      "sex": "F",
+      "item": "En rouge aux doigts d’Or par Imagine"
+    },
+    {
+      "base": "concours6",
+      "raw": "concours6",
+      "sex": "F",
+      "item": "Gardienne d’oies par Aemilia"
+    },
+    {
+      "base": "concours15",
+      "raw": "concours15",
+      "sex": "F",
+      "item": "La Navigatrice par Lu bu"
+    },
+    {
+      "base": "concours1",
+      "raw": "concours1_p0",
+      "sex": "F",
+      "item": "Margaret par ElissaKarminakria"
+    },
+    {
+      "base": "concours3",
+      "raw": "concours3",
+      "sex": "F",
+      "item": "Robe XV par Grayne"
+    },
+    {
+      "base": "concours14",
+      "raw": "concours14_p0",
+      "sex": "F",
+      "item": "Rose par Sorianne"
+    },
+    {
+      "base": "concours5",
+      "raw": "concours5_p0",
+      "sex": "F",
+      "item": "Tisseuse de galons par ElissaKarminakria"
+    },
+    {
+      "base": "concours4",
+      "raw": "concours4",
+      "sex": "M",
+      "item": "Bretteur par Folichon"
+    },
+    {
+      "base": "concours8",
+      "raw": "concours8_p0",
+      "sex": "M",
+      "item": "Chasseur par Elizabelle des Doigts d'Or"
+    },
+    {
+      "base": "concours9",
+      "raw": "concours9",
+      "sex": "M",
+      "item": "Chemins frondeurs par Sorianne"
+    },
+    {
+      "base": "concours11",
+      "raw": "concours11",
+      "sex": "M",
+      "item": "Highland's Spirit par .Lilith"
+    },
+    {
+      "base": "concours12",
+      "raw": "concours12",
+      "sex": "M",
+      "item": "Homme au loup par Gwenn."
+    },
+    {
+      "base": "concours10",
+      "raw": "concours10_m0",
+      "sex": "M",
+      "item": "Le Garde de Nuit par Anaon"
+    },
+    {
+      "base": "concours7",
+      "raw": "concours7",
+      "sex": "M",
+      "item": "Marchand par DragothAr"
+    },
+    {
+      "base": "concours2",
+      "raw": "concours2",
+      "sex": "M",
+      "item": "The Swordsman par Asdrubell"
+    }
+  ]
 }

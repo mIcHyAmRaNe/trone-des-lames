@@ -46,7 +46,10 @@ const BLACKLIST = new Set([
   'Décor de taverne Noël 1470', 'Décor de taverne Saint-Patrick 1470',
   'Christmas tavern background', "Saint Patrick's tavern background 1470",
   // Pages mères listant les éléments d'une tenue (pas des objets portables)
-  'Guenilles en forme de',
+  // La variante minuscule est le libellé du wikilien dans « Pack Renard de la nuit ».
+  'Guenilles en forme de', 'Panoplie du Renard de la Nuit', 'panoplie du Renard de la Nuit',
+  // Objet de jeu, pas un vêtement portable
+  'Ratons laveurs avec un trésor',
   // Pages wiki inexistantes (supprimées ou jamais créées)
   'Gants académiques', 'Gants parfumés des quatre maisons',
   'Manteau des nuits lyriques', 'Tablier du cuisinier itinérant',
@@ -517,7 +520,12 @@ for (const p of data.pages) {
   if (!isCompositePage(p)) continue;
   for (const el of [...parseElements(p.text), ...parsePackElements(p.text)]) {
     const n = normalize(el.label);
-    if (n && !known.has(n)) { extraTitles.add(el.label); known.add(n); }
+    if (n && !known.has(n)) {
+      known.add(n);
+      // Les éléments de panoplie contournaient la blacklist appliquée aux
+      // autres passes (page mère « Panoplie du Renard de la Nuit », etc.).
+      if (!BLACKLIST.has(el.label)) extraTitles.add(el.label);
+    }
   }
 }
 if (extraTitles.size) {

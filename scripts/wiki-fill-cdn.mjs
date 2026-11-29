@@ -85,6 +85,7 @@ const BLACKLIST = new Set([
   'Jousting horse (isabelline)', 'Jousting horse (jet black)',  // variantes listées
   // Pages mères composées de plusieurs éléments déjà dans le catalogue
   'Guenilles', 'Renard de la nuit', 'Guenilles en forme de',
+  'Panoplie du Renard de la Nuit', 'Ratons laveurs avec un trésor',
 ]);
 
 // Certaines pages ont un champ `nom` erroné : le titre de la page fait foi.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-29 — Catalogue : blacklist de la panoplie du Renard de la Nuit et des Ratons laveurs avec un trésor
+
+### Corrigé
+- `Panoplie du Renard de la Nuit` (page mère, déjà couverte par `Tunique du Renard de la Nuit` et `Masque du Renard de la nuit`) et `Ratons laveurs avec un trésor` (objet de jeu, pas un vêtement) sont blacklistés dans les quatre scripts : `catalog-from-wiki.mjs`, `catalog-from-wiki-en.mjs`, `wiki-audit.mjs` et `wiki-fill-cdn.mjs`.
+- La passe `extraTitles` (éléments de `PackEnsemble`) contournait la blacklist : la page mère revenait comme élément de `Pack Renard de la nuit`, sous le libellé minuscule `panoplie du Renard de la Nuit`. La blacklist est appliquée à cette passe et la variante minuscule est ajoutée.
+- Scan wiki relancé sans cache : FR 1 034 M / 1 020 F, EN 1 277 fiches (1 102 avec CDN). Le scan redevient ensuite basé sur le cache par défaut, `WIKI_REFRESH=1` restant l'opt-in pour un scan neuf.
+
+### Résultat
+- `public/rk/catalog.json` : 2 054 fiches (1 034 M / 1 020 F), 2 049 avec CDN, 2 018 avec `zIndexCalques`. Seules les deux entrées visées ont disparu ; les composants et les autres objets (`Gants Académiques`, `Toque des Quatre Maisons`…) restent présents.
+- Enrichissement : 2 018 / 2 054 fiches, 29 sans correspondance, 7 sans asset, 0 sans `zIndexCalques`.
+- Audit : 76 CDN manquants, 10 par nom, 36 fiches à compléter dans `data/wiki-gaps.json`.
+- `npm run build` et `node --test tests/wardrobe.test.ts` verts.
+
 ## 2026-11-29 — Garde-robe : objets portés affichés dans les sélecteurs
 
 ### Corrigé

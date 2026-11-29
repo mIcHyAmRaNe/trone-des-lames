@@ -42,6 +42,8 @@ const BLACKLIST = new Set([
   'Common duck', 'Rare duck', 'Epic duck', 'Duck family',
   'Jousting horse (bay)', 'Jousting horse (white)',
   'Jousting horse (isabelline)', 'Jousting horse (jet black)',
+  // Page mère (composants déjà catalogués) et objet non vestimentaire
+  'Panoplie du Renard de la Nuit', 'Ratons laveurs avec un trésor',
 ]);
 // Les pages Fichier: du wiki utilisent plusieurs hôtes (www.renaissancekingdoms.com,
 // beta.lesroyaumes.com, CDN oxv) et parfois un double slash. Ne pas les filtrer par

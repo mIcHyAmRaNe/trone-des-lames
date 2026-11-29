@@ -50,6 +50,8 @@ const BLACKLIST = new Set([
   'Four houses toque',
   'Juggler top', 'Juggler basket',
   'Oriflammes',
+  // Page mère (ses composants sont déjà catalogués) et objet non vestimentaire
+  'Panoplie du Renard de la Nuit', 'Ratons laveurs avec un trésor',
 ]);
 // Modèles de maintenance : ils apparaissent en tête de page mais ne décrivent
 // pas l'objet. On les ignore pour deviner le type.
