@@ -105,6 +105,14 @@ const stripSuffix = (nom) => `${nom}`
   .replace(/_p\d+/gi, '')           // _p0
   .replace(/(?:Content|Champion|ChampionDuTournoi)$/i, '');
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Noms d'asset du wiki qui diffèrent de ceux de la fiche de jeu. Le nom wiki
+// est conservé (les URLs CDN sont construites à partir de lui).
+const NOM_ALIASES = new Map([
+  ['gecko', 'GeckoTeinturier'],
+  ['chemisesMarinOriental', 'chemiseMarinOriental'],
+]);
+
 const candidatesFor = (nom) => {
   const base = stripSuffix(nom);
   const cands = [nom, base, base.replace(/\d+$/, '')];
@@ -117,6 +125,11 @@ const candidatesFor = (nom) => {
 
 function match(item) {
   let seen = false;
+  const alias = NOM_ALIASES.get(item.nom);
+  if (alias) {
+    const rec = zindexByNom.get(alias);
+    if (rec) return { rec, how: 'derived' };
+  }
   for (const [rank, nom] of candidatesFor(item.nom).entries()) {
     const rec = zindexByNom.get(nom);
     if (!rec) continue;

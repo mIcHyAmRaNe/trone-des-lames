@@ -78,6 +78,25 @@
   {
     "idItem": "67",
     "declinaison": "0",
+    "parametre": "12",
+    "nom": "GEchelles",
+    "slot": "Echelle",
+    "slotGardeRobe": "Outils_echelle",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      0
+    ]
+  },
+  {
+    "idItem": "67",
+    "declinaison": "0",
     "parametre": "30",
     "nom": "GEchelles",
     "slot": "Echelle",
@@ -155,6 +174,25 @@
     "idItem": "71",
     "declinaison": "0",
     "parametre": "35",
+    "nom": "Barques",
+    "slot": "Barque",
+    "slotGardeRobe": "Outils_barque",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      0
+    ]
+  },
+  {
+    "idItem": "71",
+    "declinaison": "0",
+    "parametre": "42",
     "nom": "Barques",
     "slot": "Barque",
     "slotGardeRobe": "Outils_barque",
@@ -1781,6 +1819,37 @@
     "postureMainD": null,
     "zIndexCalques": [
       2400
+    ]
+  },
+  {
+    "idItem": "91",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "bas",
+    "slot": "Bas",
+    "slotGardeRobe": "BasDessous",
+    "miniature": "o",
+    "declinaisons": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      2050
     ]
   },
   {
@@ -5321,6 +5390,32 @@
   },
   {
     "idItem": "191",
+    "declinaison": "3",
+    "parametre": "0",
+    "nom": "fleur",
+    "slot": "Objet",
+    "slotGardeRobe": "MainGauche",
+    "miniature": "o",
+    "declinaisons": [
+      3,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      10370
+    ]
+  },
+  {
+    "idItem": "191",
     "declinaison": "9",
     "parametre": "0",
     "nom": "fleur",
@@ -6550,6 +6645,25 @@
   {
     "idItem": "295",
     "declinaison": "0",
+    "parametre": "15",
+    "nom": "pelle",
+    "slot": "Pelle",
+    "slotGardeRobe": "Armes",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": "2",
+    "postureMainD": null,
+    "zIndexCalques": [
+      15000
+    ]
+  },
+  {
+    "idItem": "295",
+    "declinaison": "0",
     "parametre": "32",
     "nom": "pelle",
     "slot": "Pelle",
@@ -6621,6 +6735,25 @@
     "postureMainD": null,
     "zIndexCalques": [
       5700
+    ]
+  },
+  {
+    "idItem": "311",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "hacheViking",
+    "slot": "Hache",
+    "slotGardeRobe": "Armes",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      2900
     ]
   },
   {
@@ -28665,6 +28798,34 @@
     ]
   },
   {
+    "idItem": "1626",
+    "declinaison": "6",
+    "parametre": "6",
+    "nom": "echarpeTeinturier",
+    "slot": "Col",
+    "slotGardeRobe": "Cou",
+    "miniature": "o",
+    "declinaisons": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      800,
+      6000
+    ]
+  },
+  {
     "idItem": "1627",
     "declinaison": "0",
     "parametre": "0",
@@ -29797,6 +29958,25 @@
     "postureMainD": null,
     "zIndexCalques": [
       15000
+    ]
+  },
+  {
+    "idItem": "1680",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "fondSalleDuTrone",
+    "slot": "Fond",
+    "slotGardeRobe": "Fonds",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      0
     ]
   },
   {
@@ -32825,6 +33005,65 @@
     ]
   },
   {
+    "idItem": "1867",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "masseEpineuse",
+    "slot": "Arme",
+    "slotGardeRobe": "Armes",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      2001,
+      2400
+    ]
+  },
+  {
+    "idItem": "1868",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "bouclierEpineux",
+    "slot": "Bouclier",
+    "slotGardeRobe": "Boucliers",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      19600
+    ]
+  },
+  {
+    "idItem": "1869",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "decorSurLeChamp",
+    "slot": "Fond",
+    "slotGardeRobe": "Fonds",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      0,
+      19999
+    ]
+  },
+  {
     "idItem": "1870",
     "declinaison": "0",
     "parametre": "0",
@@ -33084,6 +33323,26 @@
     "zIndexCalques": [
       5600,
       0
+    ]
+  },
+  {
+    "idItem": "1883",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "armeEpeeBrisee",
+    "slot": "Arme",
+    "slotGardeRobe": "Armes",
+    "miniature": "n",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": "1",
+    "postureMainD": null,
+    "zIndexCalques": [
+      17000,
+      17002
     ]
   },
   {
@@ -33871,6 +34130,25 @@
     "nom": "coiffure38",
     "slot": "Coiffures",
     "slotGardeRobe": "Coiffures",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      0
+    ]
+  },
+  {
+    "idItem": "1930",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "barbe14",
+    "slot": "Barbes",
+    "slotGardeRobe": "Barbes",
     "miniature": "o",
     "declinaisons": [],
     "slotsMasques": [],

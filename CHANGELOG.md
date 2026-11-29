@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-29 — Sources de jeu étendues et catalogue régénéré
+
+### Ajouté
+- `scripts/zindex-build.mjs` lit désormais 18 fichiers sources au lieu de 10 : `himera5`, `neiges1`, `sybille_`, `sybille_2`, `Louison.__`, `sorel.`, `petit_pied` et `francis_guerin` s'insèrent avant `zindex_ryence.txt`, qui reste en priorité minimale (premier gagne).
+- `data/RK_zIndexCalques.json` : 1 461 → 1 473 entrées, 1 013 noms distincts, 0 doublon de clé `(idItem, declinaison, parametre, nom)`, formatage 2 espaces. Le garbage HTML des fichiers sources est ignoré par l'extracteur.
+
+### Corrigé
+- `scripts/catalog-enrich.mjs` : deux alias de jointure quand le nom d'asset du wiki diffère de celui de la fiche de jeu — `gecko` → `GeckoTeinturier` (id 1629, calque 19800) et `chemisesMarinOriental` → `chemiseMarinOriental` (id 1107, calques 900/2250). Le nom wiki est conservé, puisque les URLs CDN sont construites à partir de lui.
+- `petit_pied.txt` apporte `hacheViking` (id 311, calque 2900) : « Hache de Robert Guiscard » est enrichie en M et F.
+
+### Résultat
+- Scans wiki relancés sans cache puis avec cache : FR 1 034 M / 1 020 F, EN 1 277 fiches (1 102 avec CDN). `public/rk/wiki-fr.json` : 1 050 objets (981 avec CDN), `public/rk/wiki-en.json` : 1 277 objets (1 102 avec CDN).
+- `public/rk/catalog.json` : 2 054 fiches, 2 051 avec CDN, 2 037 enrichies (1 973 exact, 64 dérivé), 12 sans correspondance, 0 sans `zIndexCalques`.
+- Audit : 76 CDN manquants, 10 par nom, 17 fiches à compléter dans `data/wiki-gaps.json`.
+- `node --test tests/wardrobe.test.ts` et `npm run build` verts ; les trois JSON statiques de `.vercel/output/static/rk/` sont identiques à `public/rk/`.
+
 ## 2026-11-29 — Garde-robe : en-tête réduit, carte portrait toujours visible
 
 ### Modifié
