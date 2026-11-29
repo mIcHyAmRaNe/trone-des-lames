@@ -171,12 +171,8 @@ for (const sex of ['M', 'F']) {
   }
 }
 
-// La fusion suit immédiatement les deux scans wiki : c'est le point où le
-// catalogue est à la fois régénéré et passé au wiki. Ces horodatages alimentent
-// « Dernière mise à jour » et « Dernier passage wiki » dans la garde-robe.
-const now = new Date().toISOString();
-const catalog = { ...fr, sexes, generatedAt: now, refreshedAt: now, wikiUpdatedAt: now };
-const report = { generatedAt: now, counts, examples };
+const catalog = { ...fr, sexes, generatedAt: new Date().toISOString() };
+const report = { generatedAt: catalog.generatedAt, counts, examples };
 await writeFile(OUT, JSON.stringify(catalog));
 await writeFile(REPORT, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
