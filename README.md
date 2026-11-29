@@ -125,7 +125,7 @@ npm run catalog:public     # fusion EN + enrichissement -> public/rk/catalog.jso
 npm run catalog:wiki       # audit de couverture face au wiki officiel
 ```
 
-L'enrichissement ne lit jamais les captures de fiches de personnage : `data/character-sheet-assets.json` (committé) les a résumées une fois, via `node scripts/sheet-assets.mjs --female <fiche> --male <fiche>`. Il fournit les 15 clés de jeu (`idItem`, `declinaisons`, `slot`, `slotGardeRobe`, `miniature`, `zIndexCalques`…) ; aucune donnée historique n'est conservée. `npm run catalog` et `npm run catalog:refresh` restent disponibles comme reconstruction de secours depuis ryence.de ou le jeu.
+L'enrichissement ne lit que `data/RK_zIndexCalques.json` (committé) : les 15 clés de jeu (`idItem`, `declinaisons`, `slot`, `slotGardeRobe`, `miniature`, `zIndexCalques`…) viennent d'un unique relevé du jeu, joint au wiki par nom d'asset ; aucune donnée historique n'est conservée. `npm run catalog` et `npm run catalog:refresh` restent disponibles comme reconstruction de secours depuis ryence.de ou le jeu.
 
 `catalog:wiki` balaie la page wiki « Vêtement » (16 tableaux, colonnes MIXTE / FEMME / HOMME), suit chaque objet jusqu'aux pages `Fichier:` de ses sprites et compare les noms d'assets CDN au catalogue. Résultat dans `data/wiki-gaps.json` : `gaps` (asset CDN absent → objet à ajouter), `namedOnly` (objet absent d'après son nom, mais le wiki ne documente pas d'asset) et `unknownAssets`. Le wiki ne donne ni `idItem` ni `zIndexCalques` : ces deux champs restent à récupérer côté jeu avant de fusionner une entrée.
 

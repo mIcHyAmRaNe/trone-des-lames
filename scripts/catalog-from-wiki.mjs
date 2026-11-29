@@ -42,6 +42,18 @@ const BLACKLIST = new Set([
   'Jousting horse (bay)', 'Jousting horse (white)',
   'Jousting horse (isabelline)', 'Jousting horse (jet black)',
   'Bure blanche', "L'Ultime Missive", 'Ultime Missive',
+  // Décors de taverne : ne sont pas des fonds portables, ce sont des décors de lieu
+  'Décor de taverne Noël 1470', 'Décor de taverne Saint-Patrick 1470',
+  'Christmas tavern background', "Saint Patrick's tavern background 1470",
+  // Pages mères listant les éléments d'une tenue (pas des objets portables)
+  'Guenilles en forme de',
+  // Pages wiki inexistantes (supprimées ou jamais créées)
+  'Gants académiques', 'Gants parfumés des quatre maisons',
+  'Manteau des nuits lyriques', 'Tablier du cuisinier itinérant',
+  'Tenue des nuits lyriques', 'Tenue du cuisinier itinérant',
+  'Toque des quatre maisons',
+  // Pages de redirection supprimées
+  'Haut du bateleur', 'Panier du bateleur',
 ]);
 
 const CDN_RE = /https?:\/\/[^\s"'<>)\]]*personnages_midas\/[^\s"'<>)\]]+\.(?:png|webp|gif|jpg)/gi;

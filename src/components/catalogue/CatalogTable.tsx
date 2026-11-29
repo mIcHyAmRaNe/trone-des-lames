@@ -99,6 +99,13 @@ function buildRows(catalog: Catalog, lang: Lang): Row[] {
           .flatMap(([sexe, it]) => midasAssetUrls(it!, sexe)),
       ),
     ];
+    // hasCdn/hasZIndex : vrai si AU MOINS UN des deux sexes l'a
+    const hasCdnAny = (pair.m && hasCdn(pair.m)) || (pair.f && hasCdn(pair.f));
+    const hasZIndexAny = (pair.m && hasZIndex(pair.m)) || (pair.f && hasZIndex(pair.f));
+    // zIndexCalques affiché : concatène les deux sexes s'ils diffèrent
+    const zIndexParts = [];
+    if (pair.m && pair.m.zIndexCalques.length) zIndexParts.push(`M:${pair.m.zIndexCalques.join(',')}`);
+    if (pair.f && pair.f.zIndexCalques.length) zIndexParts.push(`F:${pair.f.zIndexCalques.join(',')}`);
     rows.push({
       id,
       name: itemLabel(item, lang),
@@ -109,9 +116,9 @@ function buildRows(catalog: Catalog, lang: Lang): Row[] {
       sexes: [pair.m ? 'M' : null, pair.f ? 'F' : null].filter(Boolean) as Sex[],
       previews,
       group: item.group,
-      hasCdn: hasCdn(item),
-      hasZIndex: hasZIndex(item),
-      zIndexCalques: item.zIndexCalques.join(', '),
+      hasCdn: hasCdnAny,
+      hasZIndex: hasZIndexAny,
+      zIndexCalques: zIndexParts.join(' | ') || ' - ',
       variants: item.declinaisons.length || 1,
       haystack: itemHaystack(item),
     });
@@ -221,6 +228,9 @@ export default function CatalogTable({ lang = 'fr' }: { lang?: Lang }) {
   useEffect(fetchCatalog, [fetchCatalog]);
 
   const rows = useMemo(() => (catalog ? buildRows(catalog, lang) : []), [catalog, lang]);
+
+  // Correction: hasZIndex/hasCdn doivent être vrais si AU MOINS UN des deux sexes l'a
+  // (buildRows ne garde qu'un item par ligne, mais la fiche peut avoir zIndex d'un côté seulement)
 
   // Emplacements existants, proposés dans la modale de modification.
   const slots = useMemo(

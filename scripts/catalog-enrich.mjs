@@ -4,7 +4,7 @@
 //   node scripts/catalog-enrich.mjs
 //
 // Entrées : data/catalog-wiki-union.json (ou BASE_PATH)
-//           data/character-sheet-assets.json (ou ASSETS_PATH)
+//           data/RK_zIndexCalques.json (ou ZINDEX_PATH)
 // Sortie  : public/rk/catalog.json (ou OUT_PATH) + data/catalog-enrich-report.json
 //
 // La jointure se fait par nom d'asset (`nom`), seule clé commune au wiki et aux
@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = process.env.BASE_PATH ?? join(ROOT, 'data/catalog-wiki-union.json');
-const ASSETS = process.env.ASSETS_PATH ?? join(ROOT, 'data/character-sheet-assets.json');
+const ZINDEX = process.env.ZINDEX_PATH ?? join(ROOT, 'data/RK_zIndexCalques.json');
 const OUT = process.env.OUT_PATH ?? join(ROOT, 'public/rk/catalog.json');
 const REPORT = join(ROOT, 'data/catalog-enrich-report.json');
 const RAW_PATH = join(ROOT, 'data/wiki-catalog-raw.json');
@@ -72,39 +72,65 @@ async function loadWikiTitles() {
 }
 
 const catalog = JSON.parse(await readFile(BASE, 'utf8'));
-const sheet = JSON.parse(await readFile(ASSETS, 'utf8'));
-const byNom = new Map(Object.entries(sheet.assets ?? {}));
+const zindexData = JSON.parse(await readFile(ZINDEX, 'utf8'));
+
+// Extraire nom depuis les URLs CDN pour les fiches qui n'en ont pas
+for (const sex of ['M', 'F']) {
+  for (const item of catalog.sexes[sex]) {
+    if (!item.nom && item.cdn && item.cdn.length) {
+      const m = item.cdn[0].match(/\/([^/]+)_\d+_@1X\.\w+$/);
+      if (m) item.nom = m[1];
+    }
+  }
+}
+
+// Lookup par nom : RK_zIndexCalques.json est la seule source de jeu.
+const zindexByNom = new Map();
+for (const item of zindexData) {
+  if (item.nom) {
+    // Keep first occurrence (already deduplicated by priority in RK_zIndexCalques.json)
+    if (!zindexByNom.has(item.nom)) {
+      zindexByNom.set(item.nom, item);
+    }
+  }
+}
 
 /** « chapeau_m0 » et « chapeau » désignent le même asset de base. */
-const stripSuffix = (nom) => `${nom}`.replace(/_+$/, '').replace(/_(?:m\d+|n\d+|p\d+)+$/i, '');
-const candidatesFor = (nom) => [...new Set([nom, stripSuffix(nom), stripSuffix(nom).replace(/\d+$/, '')])].filter(Boolean);
+const stripSuffix = (nom) => `${nom}`
+  .replace(/_+$/, '')
+  .replace(/_d\d+/gi, '')           // _d1, _d9, _d11, _d69... n'importe où
+  .replace(/_m\d+_n\d+/gi, '')      // _m0_n0
+  .replace(/_m\d+/gi, '')           // _m0, _m1
+  .replace(/_n\d+/gi, '')           // _n0, _n1
+  .replace(/_p\d+/gi, '')           // _p0
+  .replace(/(?:Content|Champion|ChampionDuTournoi)$/i, '');
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const candidatesFor = (nom) => {
+  const base = stripSuffix(nom);
+  const cands = [nom, base, base.replace(/\d+$/, '')];
+  // Ajouter la version capitalisée pour matcher Trompette vs trompette
+  if (base !== capitalize(base)) cands.push(capitalize(base));
+  // Pour les familiers : essayer avec préfixe "familier"
+  if (!base.startsWith('familier')) cands.push('familier' + capitalize(base));
+  return [...new Set(cands)].filter(Boolean);
+};
 
-/** Fiche du sexe demandé, sinon l'autre sexe (même objet, même idItem). */
-function recordFor(entry, sex) {
-  return entry[sex] ?? entry.F ?? entry.M ?? null;
-}
-
-/** Une jointure dérivée ne doit pas changer de catégorie d'armoire. */
-function compatible(rec, item) {
-  return !item.slotGardeRobe || !rec.slotGardeRobe || rec.slotGardeRobe === item.slotGardeRobe;
-}
-
-function match(item, sex) {
+function match(item) {
   let seen = false;
   for (const [rank, nom] of candidatesFor(item.nom).entries()) {
-    const entry = byNom.get(nom);
-    if (!entry) continue;
-    seen = true;
-    const rec = recordFor(entry, sex);
+    const rec = zindexByNom.get(nom);
     if (!rec) continue;
+    seen = true;
     if (rank === 0) return { rec, how: 'exact' };
-    if (compatible(rec, item)) return { rec, how: 'derived' };
+    // Pour les matches dérivés (variantes _m0, _d9, etc.), on fait confiance
+    // à la catégorie du zindex (source jeu) plutôt qu'à celle du wiki (souvent générique).
+    return { rec, how: 'derived' };
   }
   return { rec: null, how: seen ? 'rejected' : 'none' };
 }
 
 const report = {
-  source: ASSETS,
+  zindexSource: ZINDEX,
   base: BASE,
   counts: {
     items: 0,
@@ -131,7 +157,7 @@ for (const sex of ['M', 'F']) {
       delete item.zIndex;
       continue;
     }
-    const { rec, how } = match(item, sex);
+    const { rec, how } = match(item);
     if (!rec) {
       report.counts[how === 'rejected' ? 'rejected' : 'unmatched']++;
       report[how === 'rejected' ? 'rejected' : 'unmatched'].push(`${sex}:${item.id} (${item.nom})`);
@@ -165,6 +191,8 @@ for (const sex of ['M', 'F']) {
     item.postureMainG = rec.postureMainG;
     item.postureMainD = rec.postureMainD;
     item.zIndexCalques = [...rec.zIndexCalques];
+    // Préserver le champ cdn du wiki (URLs CDN exactes)
+    // rec n'a pas de cdn, on garde celui de l'item wiki original
     delete item.zIndex;
 
     if (!item.zIndexCalques.length) report.counts.withoutZIndex++;

@@ -43,6 +43,13 @@ const BLACKLIST = new Set([
   'Doodled background', 'Doodled', 'Common duck', 'Rare duck', 'Epic duck',
   'Duck family', 'Jousting horse (bay)', 'Jousting horse (white)',
   'Jousting horse (isabelline)', 'Jousting horse (jet black)',
+  // Pages wiki inexistantes (supprimées ou jamais créées) - titres EN
+  'Academic gloves', 'Four houses scented gloves',
+  'Lyric nights mantle', 'Traveling cook apron',
+  'Lyric nights outfit', 'Traveling cook outfit',
+  'Four houses toque',
+  'Juggler top', 'Juggler basket',
+  'Oriflammes',
 ]);
 // Modèles de maintenance : ils apparaissent en tête de page mais ne décrivent
 // pas l'objet. On les ignore pour deviner le type.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-29 — Enrichissement : `RK_zIndexCalques.json` seule source
+
+### Modifié
+- `scripts/catalog-enrich.mjs` ne lit plus que `data/catalog-wiki-union.json` et `data/RK_zIndexCalques.json` : le repli `data/character-sheet-assets.json` (variable `ASSETS_PATH`, compteurs `source` / `fromSheet`) est supprimé.
+- `data/RK_zIndexCalques.json` : +4 cadres/fonds relevés dans `zindexCalques_4.txt` (`cadreAuxRonces`, `decorAuCrepuscule`, `decorSeuilHiver`, `decorDernierEtage`) et `cadreAverseOdorante` (relevé `zindex_ryence.txt`, `idItem` 1780). 1 461 entrées.
+- Enrichissement : 1 849 / 2 058 fiches (1 820 exactes, 29 dérivées), 33 sans correspondance, 176 sans asset.
+
+### Supprimé
+- `data/character-sheet-assets.json` (724 noms d'assets, intermédiaire) et son générateur `scripts/sheet-assets.mjs` : `RK_zIndexCalques.json` couvre désormais les mêmes objets.
+
 ## 2026-11-26 — Catalogue : filtres à facettes, import CDN wiki robuste, liens wiki exacts
 
 ### Ajouté

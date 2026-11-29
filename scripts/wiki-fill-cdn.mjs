@@ -919,6 +919,13 @@ console.log(`sexe corrigé : ${sexCorrected.length}`);
 for (const s of sexCorrected) console.log(`  ~ ${s}`);
 
 // --- 4. objets du wiki absents du catalogue ----------------------------------
+// DÉSACTIVÉ : le catalogue est construit par le pipeline wiki-union + enrichissement.
+// wiki-fill-cdn ne doit que compléter les URLs CDN des fiches existantes.
+// Pour ajouter de nouveaux objets, mettre à jour catalog-wiki-union.json via catalog-from-wiki.mjs
+// puis relancer catalog-enrich.mjs.
+if (true) {
+  // skip section 4
+} else {
 const known = new Set();
 for (const sex of ['M', 'F']) {
   for (const it of catalog.sexes[sex]) {
@@ -1070,6 +1077,7 @@ for (const item of wikiItemsByName.values()) {
     known.add(`${normalizeName(name)}|${sex}`);
     added.push(`${sex} ${name} -> ${asset.nom}`);
   }
+}
 }
 
 console.log(`remplis : ${filled.length}`);
