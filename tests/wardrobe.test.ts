@@ -88,6 +88,8 @@ import {
   assert.equal(entry.declinaison, 2);
   assert.deepEqual(entry.zIndexCalques, [2601]);
   assert.equal(entry.postureMainG, null);
+  assert.equal(entryFrom({ ...item, postureMainG: '1', postureMainD: '2' }, 0).postureMainG, 1);
+  assert.equal(entryFrom({ ...item, postureMainG: '1', postureMainD: '2' }, 0).postureMainD, 2);
   assert.equal(entry.slotGardeRobe, null);
   console.log('✓ entrée Midas');
 }

@@ -664,8 +664,8 @@ export function entryFrom(item: CatalogItem, declinaison: number): EquipEntry {
     dependCouleurPeau: item.dependCouleurPeau,
     dependPostureMainG: item.dependPostureMainG,
     dependPostureMainD: item.dependPostureMainD,
-    postureMainG: null,
-    postureMainD: null,
+    postureMainG: item.postureMainG ? Number(item.postureMainG) : null,
+    postureMainD: item.postureMainD ? Number(item.postureMainD) : null,
     zIndexCalques: item.zIndexCalques,
   };
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 — Garde-robe : posture des mains préservée lors de l'ajout d'un objet
+
+### Corrigé
+- `src/lib/wardrobe.ts` : `entryFrom()` forçait `postureMainG` et `postureMainD` à `null` pour tout objet ajouté depuis le catalogue (survol ou clic), alors que la fiche de jeu porte ces valeurs — par exemple le fouet (id 1647) a `postureMainG: "1"`. Midas dessinait donc la main gauche en posture 0 (un seul calque, z 14000) au lieu de la posture 1 (pouce z 14000 + main z 17001) : le fouet, à z 15000, était peint après la main et apparaissait au-dessus. Les deux champs sont désormais propagés, avec conversion de la chaîne du JSON en nombre. Environ 86 objets par sexe portent une posture et étaient concernés.
+- Le chargement d'une fiche de personnage passait déjà par `toLoadout()`, qui conserve la posture : c'est pourquoi le rendu était correct sur le jeu et sur une fiche chargée, mais pas quand on reposait l'objet depuis le catalogue.
+
+### Résultat
+- `tests/wardrobe.test.ts` : deux assertions sur la conversion des postures ; `node --test tests/wardrobe.test.ts` vert (10/10).
+- Limite connue : les tenues déjà sauvegardées dans `localStorage` conservent `postureMainG: null` et doivent être recomposées pour bénéficier du correctif.
+
 ## 2026-11-29 — Sources de jeu étendues et catalogue régénéré
 
 ### Ajouté
