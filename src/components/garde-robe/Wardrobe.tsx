@@ -892,6 +892,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
         <div className="min-w-0 flex-1">
           <ItemPicker
             items={choices}
+            valueItems={index.get(category) ?? []}
             value={entry?.idItem ?? ""}
             id={`essai-${category}-${key}`}
             showSlot
@@ -935,6 +936,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
           <ItemPicker
             multi
             items={matches(category)}
+            valueItems={index.get(category) ?? []}
             value={worn.map((e) => e.idItem)}
             id={`essai-${category}-multi`}
             showSlot
@@ -1080,6 +1082,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
             </label>
             <ItemPicker
               options={hairOptions}
+              valueItems={index.get("Coiffures") ?? []}
               value={currentHair}
               id="corps-cheveux"
               lang={lang}
@@ -1099,6 +1102,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
               </label>
               <ItemPicker
                 options={beardOptions}
+                valueItems={index.get("Barbes") ?? []}
                 value={wornBeard?.idItem ?? ""}
                 id="corps-barbes"
                 lang={lang}

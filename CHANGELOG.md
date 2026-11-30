@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-30 — Garde-robe : retrait d'un familier sous filtre sans effacer les autres
+
+### Corrigé
+- `src/components/garde-robe/ItemPicker.tsx` construisait la table des valeurs sélectionnées à partir des seules options affichées. Quand un filtre (par exemple « loup » sur la fiche `harvey_v`) masquait des familiers portés, ceux-ci disparaissaient du `value` de react-select : cliquer sur le ✕ de la puce « chien-loup » renvoyait une liste vide à `onMultiChange`, et `syncMulti()` retirait tous les familiers.
+- Le composant accepte désormais `valueItems` (catalogue complet) pour résoudre les objets portés même hors filtre. Les options du menu restent filtrées ; seules les puces sont résolues sur le catalogue entier. `Wardrobe.tsx` passe cette liste aux quatre sélecteurs (catégories simples, catégories multi, cheveux, barbe).
+
+### Résultat
+- Le ✕ d'une puce ne retire plus que l'objet visé ; le bouton « effacer » global continue de vider la catégorie.
+- `npm run build` et `node --test tests/wardrobe.test.ts` verts ; aucune erreur TypeScript dans les deux fichiers modifiés.
+- Limite connue : aucun test de composant React dans le dépôt, donc le clic n'a pas été rejoué automatiquement — vérification à faire dans le navigateur avec `harvey_v`.
+
 ## 2026-11-30 — Garde-robe : posture des mains préservée lors de l'ajout d'un objet
 
 ### Corrigé

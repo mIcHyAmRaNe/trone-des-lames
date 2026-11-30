@@ -31,6 +31,8 @@ type Opt = PickerOption;
 interface Props {
   /** Objets du catalogue. Ignoré si `options` est fourni. */
   items?: CatalogItem[];
+  /** Catalogue complet, pour résoudre les valeurs portées hors du filtre. */
+  valueItems?: CatalogItem[];
   /** Options mixtes : objets du catalogue et choix virtuels. */
   options?: PickerOption[];
   /** Mode simple : idItem porté, ou "". Mode multi : idItems portés. */
@@ -182,6 +184,7 @@ const pickerComponents = {
 
 export default function ItemPicker({
   items,
+  valueItems,
   options,
   value,
   multi,
@@ -209,7 +212,17 @@ export default function ItemPicker({
       })),
     [items, options, lang],
   );
-  const byId = useMemo(() => new Map(allOpts.map((o) => [o.value, o])), [allOpts]);
+  // Les valeurs portées doivent rester résolubles même quand le filtre les
+  // retire du menu : sinon react-select les omet de son onChange et un retrait
+  // effacerait aussi les objets invisibles.
+  const byId = useMemo(() => {
+    const map = new Map<string, Opt>();
+    for (const it of valueItems ?? []) {
+      map.set(it.id, { value: it.id, label: itemLabel(it, lang), item: it });
+    }
+    for (const o of allOpts) map.set(o.value, o);
+    return map;
+  }, [valueItems, allOpts, lang]);
 
   // Requête vide : tout est proposé (200 premiers)  -  la liste apparaît toujours.
   const filtered = useMemo(() => {
