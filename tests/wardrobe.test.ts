@@ -61,6 +61,36 @@ import {
   console.log('✓ catalogue complet, slots classés');
 }
 
+// --- 1b. Variantes de couleur : une fiche par couleur, chacune sa teinte
+{
+  const catalog = JSON.parse(readFileSync('public/rk/catalog.json', 'utf8')) as Catalog;
+  const capes = [
+    ...catalog.sexes.M,
+    ...catalog.sexes.F,
+  ].filter((i) => i.nom === 'capeNoel2020');
+  // Trois pages wiki (1468, 1472 bleu, 1474 sapin) = trois objets distincts.
+  const ids = new Set(capes.map((i) => i.id));
+  assert.equal(ids.size, 3, 'trois capes de rupin de Noël');
+  const byId = new Map(capes.map((i) => [i.id, i]));
+  assert.deepEqual(byId.get('wiki:capederupindenoel1468')?.declinaisons, [0]);
+  assert.deepEqual(byId.get('wiki:capederupindenoel1472bleu')?.declinaisons, [1]);
+  assert.deepEqual(byId.get('wiki:capederupindenoel1474sapin')?.declinaisons, [2]);
+  for (const id of ids) {
+    assert.equal(capes.filter((i) => i.id === id)[0].declinaisons.length, 1, `${id}: une seule teinte`);
+  }
+  // La fiche de jeu ne donne qu'un idItem (975) : la teinte portée choisit la
+  // bonne cape, sinon toutes se réduiraient à la 1468.
+  const loadout = toLoadout(
+    [{ idItem: '975', nom: 'capeNoel2020', slot: 'Cape', declinaison: 1 }],
+    catalog.sexes.M,
+  );
+  assert.deepEqual(
+    entriesInCategory(loadout, 'Capes').map((e) => e.idItem),
+    ['wiki:capederupindenoel1472bleu'],
+  );
+  console.log('✓ variantes de couleur distinctes');
+}
+
 // --- 2. Libellés et recherche
 {
   const item: CatalogItem = JSON.parse(readFileSync('public/rk/catalog.json', 'utf8')).sexes.M[0];

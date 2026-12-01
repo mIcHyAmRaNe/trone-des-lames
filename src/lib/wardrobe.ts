@@ -689,8 +689,14 @@ export function toLoadout(equipement: Partial<EquipEntry>[] = [], items: Catalog
   for (const e of equipement) {
     if (!e?.slot) continue;
     const candidates = byGameId.get(e.idItem ?? '') ?? [];
-    // Plusieurs variantes partagent parfois un idItem : le nom de la fiche départage.
-    const match = candidates.find((it) => it.nom === e.nom) ?? candidates[0];
+    // Plusieurs variantes partagent parfois un idItem : la teinte portée, puis
+    // le nom de la fiche, départagent. Sans la teinte, les trois capes de Noël
+    // se réduiraient toutes à la première.
+    const sameName = candidates.filter((it) => it.nom === e.nom);
+    const match =
+      sameName.find((it) => it.declinaisons.includes(e.declinaison ?? 0)) ??
+      sameName[0] ??
+      candidates[0];
     const entry = { ...e, idItem: match?.id ?? e.idItem } as EquipEntry;
     (out[entry.slot] ??= []).push(entry);
   }

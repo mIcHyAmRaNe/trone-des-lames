@@ -113,6 +113,19 @@ const NOM_ALIASES = new Map([
   ['chemisesMarinOriental', 'chemiseMarinOriental'],
 ]);
 
+/**
+ * Couleur d'une fiche wiki, lue dans ses URL CDN : `…_d2_…` -> 2, sans `_d` -> 0.
+ * `null` quand la fiche montre plusieurs couleurs (l'asset de base).
+ */
+function cdnDeclinaison(item) {
+  const decls = new Set();
+  for (const path of item.cdn ?? []) {
+    const m = path.match(/_d(\d+)_/);
+    decls.add(m ? Number(m[1]) : 0);
+  }
+  return decls.size === 1 ? [...decls][0] : null;
+}
+
 const candidatesFor = (nom) => {
   const base = stripSuffix(nom);
   const cands = [nom, base, base.replace(/\d+$/, '')];
@@ -161,6 +174,22 @@ const report = {
   unmatched: [],
 };
 
+// Fiches wiki qui partagent le même asset : ce sont ses couleurs. Chacune ne
+// porte que la sienne (sinon toutes s'affichent dans la teinte de base).
+const colorPages = new Set();
+for (const sex of ['M', 'F']) {
+  const idsByNom = new Map();
+  for (const item of catalog.sexes[sex]) {
+    if (!item.nom || !item.cdn?.length) continue;
+    const ids = idsByNom.get(item.nom) ?? new Set();
+    ids.add(item.id);
+    idsByNom.set(item.nom, ids);
+  }
+  for (const ids of idsByNom.values()) {
+    if (ids.size > 1) for (const id of ids) colorPages.add(`${sex}:${id}`);
+  }
+}
+
 for (const sex of ['M', 'F']) {
   for (const item of catalog.sexes[sex]) {
     report.counts.items++;
@@ -197,6 +226,13 @@ for (const sex of ['M', 'F']) {
     item.slotGardeRobe = rec.slotGardeRobe;
     item.miniature = rec.miniature;
     item.declinaisons = [...rec.declinaisons];
+    // Une fiche qui ne montre qu'une couleur de l'asset est cette couleur,
+    // pas la déclinaison 0 : sans ça, les variantes s'affichent toutes pareil.
+    const color = colorPages.has(`${sex}:${item.id}`) ? cdnDeclinaison(item) : null;
+    if (color !== null) {
+      item.declinaison = String(color);
+      item.declinaisons = [color];
+    }
     item.slotsMasques = [...rec.slotsMasques];
     item.dependCouleurPeau = rec.dependCouleurPeau;
     item.dependPostureMainG = rec.dependPostureMainG;
