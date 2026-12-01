@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Construit data/RK_zIndexCalques.json depuis les 18 fichiers sources.
+// Construit data/RK_zIndexCalques.json depuis les 19 fichiers sources.
 // Priorité (premier gagne) : zindex_femme, zindex_homme, zindexCalques_2, zindexCalques_3,
 // zindexCalques_4, himera1..5, neiges1, sybille_, sybille_2, Louison.__, sorel., petit_pied,
-// francis_guerin, zindex_ryence (dernier).
+// francis_guerin, noel26, zindex_ryence (dernier, priorité minime).
 // Déduplication par (idItem, declinaison, parametre, nom).
 // Normalise declinaisons et zIndexCalques en nombres.
 
@@ -32,6 +32,7 @@ const FILES = [
   'sorel..txt',
   'petit_pied.txt',
   'francis_guerin.txt',
+  'noel26.txt',
   'zindex_ryence.txt',
 ];
 
