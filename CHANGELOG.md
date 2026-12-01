@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-01 — Garde-robe : couleurs distinctes pour les variantes wiki
+
+### Corrigé
+- `scripts/catalog-enrich.mjs` rattachait toutes les fiches wiki d'un même asset au premier enregistrement de jeu, toujours en déclinaison 0 : les trois « Cape de rupin de Noël » (1468, 1472 bleu, 1474 sapin) s'affichaient donc dans la même teinte. Quand plusieurs fiches partagent le même `nom` d'asset, chacune est désormais rattachée à sa couleur lue dans son URL CDN (`_d1`, `_d2`…) et ne propose plus qu'une seule teinte.
+- `src/lib/wardrobe.ts` : `toLoadout()` départage les variantes d'un même `idItem` par la déclinaison portée, pas seulement par le nom — charger une fiche en cape bleue sélectionne bien la 1472.
+
+### Résultat
+- `public/rk/catalog.json` régénéré : 84 fiches wiki (M et F) rendent leur propre couleur au lieu de la teinte de base — capes de Noël, écharpes du teinturier, plastrons du pillard, cartes atout majeur, etc.
+- `tests/wardrobe.test.ts` : assertions sur les trois capes (teintes 0/1/2 distinctes) et sur le choix de la 1472 depuis une fiche ; `node --test tests/wardrobe.test.ts` vert, `npm run build` vert.
+- Limite connue : `tests/tournament.test.ts` échoue sur le tiret cadratin attendu (`' - '` vs `'—'`), sans rapport avec ce changement.
+
 ## 2026-11-30 — Garde-robe : retrait d'un familier sous filtre sans effacer les autres
 
 ### Corrigé
