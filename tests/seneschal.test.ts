@@ -6,6 +6,7 @@ import {
   HERD_RULES,
   COW_RULES,
   apiaryMood,
+  botanistFlowerDye,
   botanistRecipeDuration,
   botanistRecipesForPlant,
   botanistTimeReduction,
@@ -257,14 +258,14 @@ import {
   });
 
   assert.equal(result.recipe.id, 'dose-blanche');
-  assert.equal(result.outputQty, 2);
+  assert.equal(result.outputQty, 3);
   assert.equal(result.totalHours, 3);
   assert.equal(result.ingredientCost, 100);
-  assert.equal(result.revenue, 60);
-  assert.equal(result.profit, -40);
-  assert.equal(result.costPerUnit, 50);
-  assert.equal(result.profitPerUnit, -20);
-  assert.ok(Math.abs(result.profitPerHour + 40 / 3) < 1e-9);
+  assert.equal(result.revenue, 90);
+  assert.equal(result.profit, -10);
+  assert.ok(Math.abs(result.costPerUnit - 100 / 3) < 1e-9);
+  assert.ok(Math.abs(result.profitPerUnit + 10 / 3) < 1e-9);
+  assert.ok(Math.abs(result.profitPerHour + 10 / 3) < 1e-9);
   assert.equal(result.xp, 180);
   assert.equal(result.energy, 15);
   console.log('✓ botaniste : marge d’une production');
@@ -336,11 +337,41 @@ import {
   console.log('✓ botaniste : catalogue de recettes');
 }
 
+// --- Botaniste : recettes relevées dans le jeu (le wiki annonce encore 2 doses)
+{
+  const expected: Record<string, { output: number; ingredients: [string, number][] }> = {
+    'dose-blanche': { output: 3, ingredients: [['bouleau', 1]] },
+    'dose-noire': { output: 3, ingredients: [['saule', 1]] },
+    'dose-marron-x1': { output: 1, ingredients: [['dose-rouge', 1], ['dose-verte', 1]] },
+    'dose-marron-x2': { output: 3, ingredients: [['hetre', 1]] },
+    'dose-pourpre-x1': { output: 1, ingredients: [['dose-bleue', 1], ['dose-rouge', 1]] },
+    'dose-pourpre-x2': { output: 3, ingredients: [['bouquets-passeroses', 1]] },
+    'dose-rouge-x1': { output: 1, ingredients: [['dose-jaune', 1], ['dose-pourpre', 1]] },
+    'dose-rouge-x2': { output: 3, ingredients: [['bouquet-garances', 1]] },
+    'dose-verte-x1': { output: 1, ingredients: [['dose-bleue', 1], ['dose-jaune', 1]] },
+    'dose-verte-x2': { output: 3, ingredients: [['caroubier', 1]] },
+    'pot-de-passeroses': { output: 1, ingredients: [['bouquets-passeroses', 1], ['pot-culture', 1]] },
+  };
+  for (const [id, expectedRecipe] of Object.entries(expected)) {
+    const recipe = findBotanistRecipe(id)!;
+    assert.equal(recipe.output, expectedRecipe.output, `${id} : sortie`);
+    assert.deepEqual(
+      recipe.ingredients.map((ingredient) => [ingredient.key, ingredient.qty]),
+      expectedRecipe.ingredients,
+      `${id} : ingrédients`,
+    );
+  }
+  console.log('✓ botaniste : recettes alignées sur le jeu');
+}
+
 // --- Botaniste : récolte rattachée à la bonne recette
 {
   assert.ok(botanistRecipesForPlant('guedes').some((recipe) => recipe.id === 'dose-bleue'));
   assert.ok(botanistRecipesForPlant('bouleau').some((recipe) => recipe.id === 'dose-blanche'));
-  assert.ok(botanistRecipesForPlant('garances').some((recipe) => recipe.id === 'dose-rouge-x1'));
+  assert.ok(botanistRecipesForPlant('garances').some((recipe) => recipe.id === 'dose-rouge-x2'));
+  assert.ok(botanistRecipesForPlant('passeroses').some((recipe) => recipe.id === 'dose-pourpre-x2'));
+  assert.ok(botanistRecipesForPlant('caroubier').some((recipe) => recipe.id === 'dose-verte-x2'));
+  assert.ok(botanistRecipesForPlant('hetre').some((recipe) => recipe.id === 'dose-marron-x2'));
   assert.equal(botanistRecipesForPlant('inconnue').length, 0);
   console.log('✓ botaniste : cultures → recettes');
 }
@@ -394,12 +425,12 @@ import {
   });
   assert.equal(result.harvestMax, 25);
   assert.equal(result.batchMax, 25);
-  assert.equal(result.outputMax, 50);
+  assert.equal(result.outputMax, 75); // 3 doses par bouleau
   assert.equal(result.growthHours, 3085); // 5 × 617 h
   assert.ok(Math.abs(result.craftHours - 25 * 3 * 0.705) < 1e-9); // 1 − 0,295
   assert.equal(result.energy, 375);
   assert.equal(result.xp, 4500);
-  assert.equal(result.profitMax, 50); // 100 − 50
+  assert.equal(result.profitMax, 100); // 150 − 50
   console.log('✓ botaniste : cycle arbre → colorant');
 }
 
@@ -437,19 +468,32 @@ import {
     skillPercent: 0,
     colorantBonus: true,
   });
-  assert.equal(tree.outputPerBatch, 2); // le bonus ne touche que les fleurs
+  assert.equal(tree.outputPerBatch, 3); // le bonus ne touche que les fleurs
+
+  const bought = computeBotanistProduction({
+    recipeId: 'dose-bleue',
+    batch: 2,
+    prices: { 'bouquet-guedes': 4 },
+    outputPrice: 2,
+    intelligence: 0,
+    virtuePercent: 0,
+    skillPercent: 0,
+    colorantBonus: true,
+  });
+  assert.equal(bought.outputPerBatch, 2);
+  assert.equal(bought.outputQty, 4);
   console.log('✓ botaniste : Broyeur de couleurs');
 }
 
 // --- Botaniste : bornes et ingrédients secondaires
 {
   const result = computeBotanistCycle({
-    plantKey: 'passeroses',
-    recipeId: 'dose-pourpre-x1',
+    plantKey: 'cumin',
+    recipeId: 'parterre-de-cumin-fleuri',
     pots: 99, // plafonné à 6
     harvestsPerPot: 99, // plafonné à 5
     potPrice: 10,
-    prices: { 'dose-bleue': 4, 'dose-rouge': 6 },
+    prices: { 'buisson-commun': 10 },
     outputPrice: 10,
     growthReductionPercent: 30,
     intelligence: 0,
@@ -458,10 +502,24 @@ import {
   });
   assert.equal(result.pots, 6);
   assert.equal(result.harvestsPerPot, 5);
-  assert.equal(result.growthHours, 5 * 61 * 0.7);
-  assert.equal(result.otherCost, 150 * 10); // 150 lots × (4 + 6)
-  assert.equal(result.profitMax, 150 * 10 - 60 - 1500);
+  assert.equal(result.growthHours, 5 * 240 * 0.7);
+  assert.equal(result.otherCost, 20 * 10); // 20 lots × 1 buisson à 10
+  assert.equal(result.profitMax, 20 * 10 - 60 - 20 * 10);
   console.log('✓ botaniste : bornes et coûts annexes');
+}
+
+// --- Botaniste : le Broyeur ne touche que les colorants issus de fleurs
+{
+  assert.equal(botanistFlowerDye(findBotanistRecipe('dose-bleue')!), true);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('dose-jaune')!), true);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('dose-pourpre-x2')!), true);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('dose-rouge-x2')!), true);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('dose-pourpre-x1')!), false);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('parterre-de-passeroses')!), false);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('pot-de-passeroses')!), false);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('bouquet-de-fleurs-sauvages')!), false);
+  assert.equal(botanistFlowerDye(findBotanistRecipe('dose-verte-x2')!), false); // caroubier
+  console.log('✓ botaniste : Broyeur ciblé sur les colorants de fleurs');
 }
 
 // --- Champs de culture : qualité

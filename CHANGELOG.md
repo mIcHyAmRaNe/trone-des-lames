@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-11-30 — Sénéchal : simulateur du botaniste en un seul flux
+
+### Corrigé
+- `src/components/seneschal/BotanistCalculator.tsx` : les deux calculateurs empilés (marge d'une production et cycle complet) sont fusionnés. Un seul simulateur, deux modes (« Je cultive » / « J'achète les matières »), trois étapes numérotées (culture, production, prix) et des options avancées repliées dont le résumé affiche l'état réel des bonus.
+- Le prix de vente vide affiche « — » et « Indiquez un prix de vente » au lieu d'une marge négative calculée sur un prix inventé. Les matières sans prix sont signalées. Les plafonds de 6 pots et 5 cueillettes sont annoncés quand ils sont dépassés.
+- Changer de culture sélectionne directement une recette de colorant quand elle existe : passeroses → « Doses de colorant pourpre ×2 », bouleau → « Doses de colorant blanc ». Le résumé de recette marque la matière « (récolté) ».
+- `src/lib/seneschal.ts` : `computeBotanistProduction()` accepte `colorantBonus` et expose `outputPerBatch`, comme `computeBotanistCycle()`. Le Broyeur de couleurs est donc disponible dans les deux modes, uniquement sur les colorants issus de fleurs.
+- `src/pages/seneschal/[category]/[tool].astro` : suppression de l'import et de la section du second calculateur, copies FR/EN mises à jour. `BotanistCycleCalculator.tsx` supprimé.
+- Un composant `Stepper` local remplace les champs libres pour les compteurs : pots (1–6), cueillettes (1–5), fabrications (1–99) et Intelligence (0–255) avancent par ±1 avec les mêmes bornes que le moteur ; tous les prix avancent par 0,05 écu depuis 0.
+- Toutes les recettes sont désormais listées dans les deux modes, groupées par famille ; celles qui transforment la culture choisie sont marquées « récolte ». Quand la recette sélectionnée ne consomme pas la culture (colorants déjà en stock), le calculateur masque pots et prix du pot, affiche « Fabrications » et bascule sur `computeBotanistProduction`.
+- Les huit recettes de colorant à deux variantes sont renommées sans « ×1 / ×2 » : « Dose de colorant pourpre (bleu + rouge) » et « 3 doses de colorant pourpre (passeroses) », etc. « Lots fabriqués » devient « Fabrications » avec l'aide « 1 fabrication = 1 clic sur Travailler ». Prix de vente par défaut à 2 écus.
+
+### Résultat
+- `node --experimental-strip-types tests/seneschal.test.ts` vert (42 contrôles) et `npm run build` vert. Page servie en HTTP 200 avec un seul simulateur.
+- Limite connue : pas de navigateur dans l'environnement, donc la bascule clair/sombre, les menus portail react-select et le rendu mobile n'ont pas été vérifiés visuellement. Le temps de pousse reste à 61 h (voir entrée précédente).
+
+## 2026-11-30 — Sénéchal : recettes du botaniste alignées sur le jeu
+
+### Corrigé
+- `src/lib/seneschal.ts` : les variantes ×1 et ×2 de marron, pourpre, rouge et vert partageaient les ingrédients de la variante ×2. Le jeu donne rouge+vert → 1 marron et hêtre → 3 marron, bleu+rouge → 1 pourpre et bouquet de passeroses → 3 pourpre, jaune+pourpre → 1 rouge et bouquet de garances → 3 rouge, bleu+jaune → 1 vert et caroubier → 3 vert. Le wiki décrit la même répartition, mais annonce encore 2 doses là où le jeu en produit 3.
+- Rendements portés à 3 pour blanc, noir et les quatre variantes ×2 ; `pot-de-passeroses` consomme 1 bouquet (jeu) au lieu de 3 (wiki).
+- `botanistFlowerDye()` limite le bonus Broyeur de couleurs aux colorants issus d'un bouquet : le parterre et le pot de passeroses, ainsi que le bouquet de fleurs sauvages, ne gagnent plus de colorant. Le calculateur de cycle utilise le même prédicat que le moteur.
+
+### Résultat
+- Chaîne passeroses → pourpre avec 5 pots et 5 cueillettes : 125 bouquets, 375 doses, 750 écus, 375 h de fabrication, bénéfice +700 écus (contre 125 doses, 250 écus, −2 300 écus auparavant).
+- `node --experimental-strip-types tests/seneschal.test.ts` vert (42 contrôles) et `npm run build` vert.
+- Limite connue : le temps de pousse reste à 61 h (wiki) alors qu'un pot du compte de service affichait 43,2 h ; l'écart peut venir d'un Floriculteur actif et n'a pas été tranché. La recette événementielle Baobab au rhum reste absente du catalogue.
+
 ## 2026-11-30 — Garde-robe : retrait d'un familier sous filtre sans effacer les autres
 
 ### Corrigé

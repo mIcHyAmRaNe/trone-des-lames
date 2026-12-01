@@ -2,7 +2,6 @@
 import Layout from "../../../layouts/Layout.astro";
 import CowCalculator from "../../../components/seneschal/CowCalculator";
 import BotanistCalculator from "../../../components/seneschal/BotanistCalculator";
-import BotanistCycleCalculator from "../../../components/seneschal/BotanistCycleCalculator";
 import CropCalculator from "../../../components/seneschal/CropCalculator";
 import HerdCalculator from "../../../components/seneschal/HerdCalculator";
 import ApiaryCalculator from "../../../components/seneschal/ApiaryCalculator";
@@ -43,7 +42,7 @@ const copy = {
         : "Élevage",
     lead: (kind: string, tool: any) =>
       kind === "botanist"
-        ? "Cultures, colorants et teintures : le temps, le coût et la marge de chaque production."
+        ? "Cultures, colorants et teintures : simulez une production, de la culture à la vente ou à partir des matières achetées."
         : kind === "crop"
         ? "Cycle, qualité et récolte : les comptes du champ, du semis à la vente."
         : kind === "apiary"
@@ -53,7 +52,7 @@ const copy = {
         : "Traite, croissance, abattage : les comptes du pré, d'après les règles à jour.",
     subtitle: (kind: string) =>
       kind === "botanist"
-        ? "La marge d'une production"
+        ? "Simuler une production"
         : kind === "crop"
         ? "Le cycle du champ"
         : kind === "herd"
@@ -65,7 +64,7 @@ const copy = {
         : "Le cycle complet",
     description: (kind: string, tool: any) =>
       kind === "botanist"
-        ? `${tool.summary} Marge d'une production du botaniste : cultures, colorants et teintures.`
+        ? `${tool.summary} Simulateur du botaniste : de la culture à la vente, ou fabrication à partir des matières achetées.`
         : kind === "crop"
         ? `${tool.summary} Cycle, qualité et rentabilité du champ.`
         : kind === "apiary"
@@ -82,9 +81,6 @@ const copy = {
     calcLabel: "Le calcul",
     unitEstimates: "Estimations en écus",
     unitCraft: "Recettes, dépenses et marge",
-    botanistCycleTitle: "Le cycle complet",
-    botanistCycleSubtitle: "Des pots à la vente",
-    botanistCycleEyebrow: "Pots, pousse, récolte, fabrication et vente",
     notAvailable: "Cet outil n'est pas encore disponible.",
     allRegisters: "Tous les registres",
     estimatesNote: "Les calculs sont des estimations",
@@ -103,7 +99,7 @@ const copy = {
         : "Husbandry",
     lead: (kind: string, tool: any) =>
       kind === "botanist"
-        ? "Crops, dyes and pigments: time, cost and margin for each production."
+        ? "Crops, dyes and pigments: simulate a production, from growing to sale or from bought materials."
         : kind === "crop"
         ? "Cycle, quality and harvest: field accounts from sowing to sale."
         : kind === "apiary"
@@ -113,7 +109,7 @@ const copy = {
         : "Milking, growth, slaughter: meadow accounts from current rules.",
     subtitle: (kind: string) =>
       kind === "botanist"
-        ? "Production margin"
+        ? "Simulate a production"
         : kind === "crop"
         ? "Field cycle"
         : kind === "herd"
@@ -125,7 +121,7 @@ const copy = {
         : "Complete cycle",
     description: (kind: string, tool: any) =>
       kind === "botanist"
-        ? `${tool.summary} Botanist production margin: crops, dyes and pigments.`
+        ? `${tool.summary} Botanist simulator: from crop to sale, or crafting from bought materials.`
         : kind === "crop"
         ? `${tool.summary} Cycle, quality and field profitability.`
         : kind === "apiary"
@@ -142,9 +138,6 @@ const copy = {
     calcLabel: "The calculation",
     unitEstimates: "Estimates in écus",
     unitCraft: "Recipes, costs and margin",
-    botanistCycleTitle: "Full cycle",
-    botanistCycleSubtitle: "From pots to sale",
-    botanistCycleEyebrow: "Pots, growth, harvest, crafting and sale",
     notAvailable: "This tool is not yet available.",
     allRegisters: "All registers",
     estimatesNote: "Calculations are estimates",
@@ -263,22 +256,6 @@ export const prerender = false;
 
     {kind === "cow" && <CowCalculator client:load lang={lang} />}
     {kind === "botanist" && <BotanistCalculator client:load lang={lang} />}
-    {kind === "botanist" && (
-      <section class="mt-14 sm:mt-16" aria-labelledby="cycle-titre">
-        <div class="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div>
-            <p class="label-caps">{copy.botanistCycleEyebrow}</p>
-            <h2 id="cycle-titre" class="mt-2 font-display text-2xl tracking-[0.05em] text-parchment">
-              {copy.botanistCycleSubtitle}
-            </h2>
-          </div>
-          <p class="text-[0.625rem] uppercase tracking-[0.14em] text-parchment-dim/70">
-            {copy.botanistCycleEyebrow}
-          </p>
-        </div>
-        <BotanistCycleCalculator client:load lang={lang} />
-      </section>
-    )}
     {kind === "crop" && cropId && <CropCalculator client:load cropId={cropId} lang={lang} />}
     {kind === "herd" && herdId && <HerdCalculator client:load herdId={herdId} lang={lang} />}
     {kind === "apiary" && <ApiaryCalculator client:load lang={lang} />}

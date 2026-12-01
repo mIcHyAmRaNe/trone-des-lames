@@ -1140,7 +1140,7 @@ export const BOTANIST_RECIPES: BotanistRecipe[] = [
     id: 'dose-blanche',
     name: 'Doses de colorant blanc',
     family: 'base',
-    output: 2,
+    output: 3,
     xp: 180,
     hours: 3,
     energy: 15,
@@ -1170,7 +1170,7 @@ export const BOTANIST_RECIPES: BotanistRecipe[] = [
     id: 'dose-noire',
     name: 'Doses de colorant noir',
     family: 'base',
-    output: 2,
+    output: 3,
     xp: 180,
     hours: 3,
     energy: 15,
@@ -1225,7 +1225,7 @@ export const BOTANIST_RECIPES: BotanistRecipe[] = [
     xp: 60,
     hours: 1,
     energy: 5,
-    ingredients: [ing('bouquets-passeroses', 3), ing('pot-culture', 1)],
+    ingredients: [ing('bouquets-passeroses', 1), ing('pot-culture', 1)],
   },
   {
     id: 'saule-taille',
@@ -1272,83 +1272,83 @@ export const BOTANIST_RECIPES: BotanistRecipe[] = [
   },
   {
     id: 'dose-marron-x1',
-    name: 'Dose de colorant marron ×1',
+    name: 'Dose de colorant marron (rouge + vert)',
     family: 'colorants',
     output: 1,
     xp: 60,
     hours: 1,
     energy: 5,
-    ingredients: [ing('dose-rouge', 1), ing('dose-verte', 1), ing('hetre', 1)],
+    ingredients: [ing('dose-rouge', 1), ing('dose-verte', 1)],
   },
   {
     id: 'dose-marron-x2',
-    name: 'Doses de colorant marron ×2',
+    name: '3 doses de colorant marron (hêtre)',
     family: 'colorants',
-    output: 2,
+    output: 3,
     xp: 180,
     hours: 3,
     energy: 15,
-    ingredients: [ing('dose-rouge', 1), ing('dose-verte', 1), ing('hetre', 1)],
+    ingredients: [ing('hetre', 1)],
   },
   {
     id: 'dose-pourpre-x1',
-    name: 'Dose de colorant pourpre ×1',
+    name: 'Dose de colorant pourpre (bleu + rouge)',
     family: 'colorants',
     output: 1,
     xp: 60,
     hours: 1,
     energy: 5,
-    ingredients: [ing('bouquets-passeroses', 1), ing('dose-bleue', 1), ing('dose-rouge', 1)],
+    ingredients: [ing('dose-bleue', 1), ing('dose-rouge', 1)],
   },
   {
     id: 'dose-pourpre-x2',
-    name: 'Doses de colorant pourpre ×2',
+    name: '3 doses de colorant pourpre (passeroses)',
     family: 'colorants',
-    output: 2,
+    output: 3,
     xp: 180,
     hours: 3,
     energy: 15,
-    ingredients: [ing('bouquets-passeroses', 1), ing('dose-bleue', 1), ing('dose-rouge', 1)],
+    ingredients: [ing('bouquets-passeroses', 1)],
   },
   {
     id: 'dose-rouge-x1',
-    name: 'Dose de colorant rouge ×1',
+    name: 'Dose de colorant rouge (jaune + pourpre)',
     family: 'colorants',
     output: 1,
     xp: 60,
     hours: 1,
     energy: 5,
-    ingredients: [ing('bouquet-garances', 1), ing('dose-jaune', 1), ing('dose-pourpre', 1)],
+    ingredients: [ing('dose-jaune', 1), ing('dose-pourpre', 1)],
   },
   {
     id: 'dose-rouge-x2',
-    name: 'Doses de colorant rouge ×2',
+    name: '3 doses de colorant rouge (garances)',
     family: 'colorants',
-    output: 2,
+    output: 3,
     xp: 180,
     hours: 3,
     energy: 15,
-    ingredients: [ing('bouquet-garances', 1), ing('dose-jaune', 1), ing('dose-pourpre', 1)],
+    ingredients: [ing('bouquet-garances', 1)],
   },
   {
     id: 'dose-verte-x1',
-    name: 'Dose de colorant vert ×1',
+    name: 'Dose de colorant vert (bleu + jaune)',
     family: 'colorants',
     output: 1,
     xp: 60,
     hours: 1,
     energy: 5,
-    ingredients: [ing('caroubier', 1), ing('dose-bleue', 1), ing('dose-jaune', 1)],
+    ingredients: [ing('dose-bleue', 1), ing('dose-jaune', 1)],
   },
   {
     id: 'dose-verte-x2',
-    name: 'Doses de colorant vert ×2',
+    name: '3 doses de colorant vert (caroubier)',
     family: 'colorants',
-    output: 2,
+    output: 3,
     xp: 180,
     hours: 3,
     energy: 15,
-    ingredients: [ing('caroubier', 1), ing('dose-bleue', 1), ing('dose-jaune', 1)],
+    ingredients: [ing('caroubier', 1)],
   },
 
   // Teintures capillaires
@@ -1665,6 +1665,8 @@ export interface BotanistProductionInput {
   virtuePercent: number;
   /** Réduction Jardinier, en pourcentage (0 / 10 / 20 / 30). */
   skillPercent: number;
+  /** Broyeur de couleurs : +1 colorant par lot issu de fleurs. */
+  colorantBonus?: boolean;
 }
 
 export interface BotanistCostLine {
@@ -1681,6 +1683,8 @@ export interface BotanistProductionResult {
   reduction: number;
   hoursPerBatch: number;
   totalHours: number;
+  /** Unités par lot, bonus Broyeur compris. */
+  outputPerBatch: number;
   outputQty: number;
   lines: BotanistCostLine[];
   ingredientCost: number;
@@ -1702,7 +1706,8 @@ export function computeBotanistProduction(
   const reduction = botanistTimeReduction(input.intelligence, input.virtuePercent, skill);
   const hoursPerBatch = botanistRecipeDuration(recipe, reduction);
   const totalHours = hoursPerBatch * batch;
-  const outputQty = recipe.output * batch;
+  const outputPerBatch = recipe.output + (input.colorantBonus && botanistFlowerDye(recipe) ? 1 : 0);
+  const outputQty = outputPerBatch * batch;
 
   const lines = recipe.ingredients.map((ingredient) => {
     const unitPrice = safeMoney(input.prices[ingredient.key] ?? 0);
@@ -1735,6 +1740,7 @@ export function computeBotanistProduction(
     costPerUnit: outputQty > 0 ? ingredientCost / outputQty : 0,
     xp: recipe.xp * batch,
     energy: recipe.energy * batch,
+    outputPerBatch,
   };
 }
 
@@ -1753,6 +1759,14 @@ export const BOTANIST_PLANT_PRODUCE: Record<string, string> = {
   cumin: 'graines-cumin',
   safran: 'stigmates-safran',
 };
+
+/** Vrai pour les colorants fabriqués directement à partir d'un bouquet de fleurs. */
+export function botanistFlowerDye(recipe: BotanistRecipe): boolean {
+  return (
+    recipe.ingredients.some((ingredient) => ingredient.key.startsWith('bouquet')) &&
+    (recipe.family === 'colorants' || recipe.id === 'dose-bleue' || recipe.id === 'dose-jaune')
+  );
+}
 
 /** Recettes qui consomment la récolte d'une culture. */
 export function botanistRecipesForPlant(plantKey: string): BotanistRecipe[] {
@@ -1855,7 +1869,7 @@ export function computeBotanistCycle(input: BotanistCycleInput): BotanistCycleRe
     );
   const otherCost = otherPerBatch * batchMax;
 
-  const flowerDye = recipe.ingredients.some((ingredient) => ingredient.key.startsWith('bouquet'));
+  const flowerDye = botanistFlowerDye(recipe);
   const outputPerBatch = recipe.output + (input.colorantBonus && flowerDye ? 1 : 0);
 
   const outputMin = batchMin * outputPerBatch;
