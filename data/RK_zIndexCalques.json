@@ -34242,6 +34242,88 @@
     ]
   },
   {
+    "idItem": "1935",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "robeMatinsHiver",
+    "slot": "Robe",
+    "slotGardeRobe": "Panoplies",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [
+      "SousVetements"
+    ],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      2004,
+      2600
+    ]
+  },
+  {
+    "idItem": "1937",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "corsetMatinsHiver",
+    "slot": "Bustier",
+    "slotGardeRobe": "Bustiers",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      1900,
+      2600
+    ]
+  },
+  {
+    "idItem": "1939",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "collierMatinsHiverEcru",
+    "slot": "Collier",
+    "slotGardeRobe": "Bijoux",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      1901,
+      5601
+    ]
+  },
+  {
+    "idItem": "1944",
+    "declinaison": "0",
+    "parametre": "0",
+    "nom": "colMatinsHiver",
+    "slot": "Col",
+    "slotGardeRobe": "Cou",
+    "miniature": "o",
+    "declinaisons": [],
+    "slotsMasques": [],
+    "dependCouleurPeau": false,
+    "dependPostureMainG": false,
+    "dependPostureMainD": false,
+    "postureMainG": null,
+    "postureMainD": null,
+    "zIndexCalques": [
+      896,
+      7199
+    ]
+  },
+  {
     "idItem": "1952",
     "declinaison": "0",
     "parametre": "0",

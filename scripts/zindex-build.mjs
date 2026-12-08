@@ -28,6 +28,7 @@ const FILES = [
   'neiges1.txt',
   'sybille_.txt',
   'sybille_2.txt',
+  'sybille_3.txt',
   'Louison.__.txt',
   'sorel..txt',
   'petit_pied.txt',
