@@ -1,4 +1,7 @@
 import { getDb } from './db';
+import { eventKey } from './event-key.ts';
+
+export { eventKey } from './event-key.js';
 
 export type EventStatus = 'pending' | 'approved';
 
@@ -28,6 +31,7 @@ type Row = {
   ends_on: string;
   status: EventStatus;
   created_at: string;
+  event_key?: string | null;
 };
 
 function toEvent(r: Row): AgendaEvent {
@@ -65,21 +69,6 @@ function isDate(v: string) {
   if (!DATE_RE.test(v)) return false;
   const d = new Date(`${v}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
-}
-
-/**
- * Empreinte d'unicité d'une animation : nom + ville + date de début, normalisés.
- * Deux propositions qui produisent la même empreinte désignent la même animation.
- */
-export function eventKey(e: Pick<AgendaEvent, 'title' | 'city' | 'startsOn'>): string {
-  const norm = (v: string) =>
-    v
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[\s'’]+/g, ' ')
-      .trim();
-  return `${norm(e.title)}|${norm(e.city)}|${e.startsOn}`;
 }
 
 /** Inclusive duration in days; both dates already known valid. */
@@ -179,16 +168,20 @@ export async function listEvents(opts: { status?: EventStatus | 'all' } = {}): P
 
 /** Retourne l'animation déjà enregistrée qui correspond à cette proposition, sinon null. */
 export async function findDuplicate(input: EventInput): Promise<AgendaEvent | null> {
-  const key = eventKey(input);
-  const all = await listEvents({ status: 'all' });
-  return all.find((e) => eventKey(e) === key) ?? null;
+  const d = await getDb();
+  const r = await d.execute({
+    sql: 'SELECT * FROM events WHERE event_key = ? LIMIT 1',
+    args: [eventKey(input)],
+  });
+  const row = r.rows[0] as unknown as Row | undefined;
+  return row ? toEvent(row) : null;
 }
 
 export async function createEvent(input: EventInput, status: EventStatus): Promise<AgendaEvent> {
   const d = await getDb();
   const r = await d.execute({
-    sql: `INSERT INTO events (title, rk_name, city, county, forum_url, starts_on, ends_on, status)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    sql: `INSERT INTO events (title, rk_name, city, county, forum_url, starts_on, ends_on, status, event_key)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       input.title,
       input.rkName,
@@ -198,6 +191,7 @@ export async function createEvent(input: EventInput, status: EventStatus): Promi
       input.startsOn,
       input.endsOn,
       status,
+      eventKey(input),
     ],
   });
   const created = await getEvent(Number(r.lastInsertRowid));
@@ -224,9 +218,20 @@ export async function updateEvent(
   const keys = Object.keys(patch).filter((k) => COLUMNS[k]);
   if (keys.length === 0) return getEvent(id);
 
-  const sets = keys.map((k) => `${COLUMNS[k]} = ?`).join(', ');
+  const sets = keys.map((k) => `${COLUMNS[k]} = ?`);
   const args = keys.map((k) => (patch as Record<string, unknown>)[k] as string | number);
-  const r = await d.execute({ sql: `UPDATE events SET ${sets} WHERE id = ?`, args: [...args, id] });
+  if (keys.some((k) => k === 'title' || k === 'city' || k === 'startsOn')) {
+    const current = await getEvent(id);
+    if (current) {
+      const next = { ...current, ...patch } as AgendaEvent;
+      sets.push('event_key = ?');
+      args.push(eventKey(next));
+    }
+  }
+  const r = await d.execute({
+    sql: `UPDATE events SET ${sets.join(', ')} WHERE id = ?`,
+    args: [...args, id],
+  });
   if (r.rowsAffected === 0) return null;
   return getEvent(id);
 }

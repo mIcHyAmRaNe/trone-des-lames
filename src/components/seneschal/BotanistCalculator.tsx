@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import Select from "react-select";
+import Select, { type CSSObjectWithLabel, type OptionProps, type SingleValue } from "react-select";
 import {
   BOTANIST_RECIPES,
   BOTANIST_PLANTS,
@@ -18,6 +18,9 @@ const money = (raw: string): number => {
   const n = Number(String(raw).replace(",", "."));
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
+
+type Opt = { value: string; label: string; family?: string };
+const menuPortal = (base: CSSObjectWithLabel) => ({ ...base, zIndex: 70 });
 
 const families = [
   { id: "savoir-faire", label: "Avec savoir-faire" },
@@ -112,11 +115,11 @@ export default function BotanistCalculator() {
                 unstyled inputId="bot-prod"
                 options={opts}
                 value={selectedOption}
-                onChange={(opt: any) => setRecipeId(opt?.value ?? recipe.id)}
+                onChange={(opt: SingleValue<Opt>) => setRecipeId(opt?.value ?? recipe.id)}
                 isSearchable isClearable={false}
                 menuPlacement="auto"
                 menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
-                styles={{ menuPortal: (base: any) => ({ ...base, zIndex: 70 }) }}
+                styles={{ menuPortal }}
                 classNames={{
                   container: () => "mt-1.5 min-w-0",
                   control: () => "flex min-w-0 items-center border border-gold/20 bg-ink/60 px-2.5 py-1 transition-colors hover:border-gold/40 focus-within:border-gold",
@@ -125,7 +128,7 @@ export default function BotanistCalculator() {
                   input: () => "text-sm text-parchment",
                   menu: () => "mt-1.5 overflow-hidden border border-gold/25 bg-ink-3 shadow-deep",
                   menuList: () => "max-h-72 overflow-y-auto py-1",
-                  option: (st: any) => `cursor-pointer px-2.5 py-1.5 text-sm transition-colors ${st.isFocused ? "bg-gold/15 text-gold-light" : "text-parchment"}`,
+                  option: (st: OptionProps<Opt, false>) => `cursor-pointer px-2.5 py-1.5 text-sm transition-colors ${st.isFocused ? "bg-gold/15 text-gold-light" : "text-parchment"}`,
                 }}
                 placeholder="Choisissez une production..."
               />

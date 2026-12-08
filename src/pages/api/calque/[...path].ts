@@ -57,11 +57,13 @@ export const GET: APIRoute = async ({ params }) => {
     return new Response('introuvable', { status: 404 });
   }
 
+  // Un calque absent peut apparaître plus tard côté jeu : le repli ne doit pas
+  // être figé une semaine comme les vrais calques, sinon il masquerait l'asset.
   return new Response(TRANSPARENT_GIF, {
     status: 200,
     headers: {
       'Content-Type': 'image/gif',
-      'Cache-Control': cache,
+      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
       'X-Calque-Missing': clean,
     },
   });

@@ -48,7 +48,7 @@ import type { Lang } from '../i18n/index.ts';
 export type SeneschalToolStatus = 'available' | 'soon';
 
 /** Calculateur branché sur un outil du Sénéchal. */
-export type SeneschalToolKind = 'cow' | 'botanist' | 'crop' | 'herd' | 'apiary';
+export type SeneschalToolKind = 'cow' | 'botanist' | 'crop' | 'herd' | 'apiary' | 'craft';
 
 export interface SeneschalTool {
   slug: string;

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { json } from '../../../lib/auth';
+import { clientIp, json } from '../../../lib/auth';
+import { checkLimit } from '../../../lib/abuse.js';
 import { rkFiche } from '../../../lib/rk';
 import {
   cacheFiche,
@@ -11,8 +12,10 @@ import {
 
 const LOGIN_RE = /^[\p{L}\p{N} ._-]+$/u;
 const CONFIG_ERROR = "La garde-robe n'est pas configurée (RK_USERNAME / RK_PASS).";
+/** Chaque appel manqué sollicite le jeu avec le compte de service : plafond partagé. */
+const MAX_PER_HOUR = 60;
 
-export const GET: APIRoute = async ({ cookies, url }) => {
+export const GET: APIRoute = async ({ cookies, url, request }) => {
   const login = (url.searchParams.get('login') ?? '').trim();
   if (!login || login.length > 50 || !LOGIN_RE.test(login)) {
     return json({ error: 'Identifiant invalide' }, 400);
@@ -22,6 +25,10 @@ export const GET: APIRoute = async ({ cookies, url }) => {
   // peut ignorer la session qui la demande.
   const hit = cachedFiche(login);
   if (hit) return json(hit);
+
+  if (await checkLimit(`fiche:${clientIp(request)}`, MAX_PER_HOUR)) {
+    return json({ error: 'Trop de consultations. Réessayez plus tard.' }, 429);
+  }
 
   let session;
   try {

@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
-import { isAdmin } from '../../lib/auth.js';
+import { audit, clientIp, isAdmin } from '../../lib/auth.js';
+import { isTooFast, noteHit, checkLimit } from '../../lib/abuse.js';
+import { notify } from '../../lib/notify.js';
 import { resolvePlayer } from '../../lib/rk-session.js';
 import { listSubmissions, createSubmission } from '../../lib/catalog-store.js';
 import type { SubmissionRequest, SubmissionError } from '../../lib/catalog-submit.js';
@@ -7,6 +9,7 @@ import type { Lang } from '../../i18n/index.js';
 
 /** Même règle que la route `fiche` : lettres, chiffres, espaces, `.`, `_` et `-`. */
 const LOGIN_RE = /^[\p{L}\p{N} ._-]+$/u;
+const MAX_PER_HOUR = 10;
 
 function errorResponse(err: SubmissionError): Response {
   switch (err.error) {
@@ -46,12 +49,18 @@ export const POST: APIRoute = async ({ request, cookies, locals }) => {
     return Response.json({ error: 'invalid item' }, { status: 400 });
   }
 
-  // Filtres anti-robot avant tout appel au jeu.
+  // Filtres anti-robot avant tout appel au jeu : champ piège + délai mesuré
+  // côté serveur via un cookie signé (le client ne peut plus l'inventer).
   if (body.website && body.website.trim() !== '') {
     return Response.json({ error: 'bot' }, { status: 400 });
   }
-  if (typeof body.elapsedMs === 'number' && body.elapsedMs < 1200) {
+  if (isTooFast(cookies)) {
     return Response.json({ error: 'bot' }, { status: 400 });
+  }
+
+  const ip = clientIp(request);
+  if (await checkLimit(`submission:${ip}`, MAX_PER_HOUR)) {
+    return Response.json({ error: 'rate-limited' }, { status: 429 });
   }
 
   // Le pseudo remplace la connexion : il doit exister côté jeu.
@@ -75,5 +84,8 @@ export const POST: APIRoute = async ({ request, cookies, locals }) => {
 
   const result = await createSubmission(player, body, lang);
   if ('error' in result) return errorResponse(result);
+  await noteHit(`submission:${ip}`, 60 * 60 * 1000);
+  await audit(`rk:${player}`, 'submission.create', result.id, `ip:${ip}`);
+  notify(`Nouvelle proposition catalogue de ${player} (${body.kind}).`);
   return Response.json({ ok: true, id: result.id, player });
 };

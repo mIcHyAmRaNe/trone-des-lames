@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import {
+  audit,
   checkPassword,
   clearCookie,
   clientIp,
@@ -16,7 +17,7 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   const ip = clientIp(request);
-  if (loginBlocked(ip)) {
+  if (await loginBlocked(ip)) {
     return json({ error: 'Trop de tentatives. Réessayez dans quelques minutes.' }, 429);
   }
 
@@ -27,15 +28,18 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     return json({ error: 'Requête invalide' }, 400);
   }
   if (!body.password || !checkPassword(body.password)) {
-    noteLoginFailure(ip);
+    await noteLoginFailure(ip);
+    await audit(`ip:${ip}`, 'admin.login.failed', 'session', ip);
     return json({ error: 'Mot de passe incorrect' }, 401);
   }
-  noteLoginSuccess(ip);
+  await noteLoginSuccess(ip);
   issueCookie(cookies);
+  await audit(cookies, 'admin.login', 'session', ip);
   return json({ ok: true });
 };
 
 export const DELETE: APIRoute = async ({ cookies }) => {
+  await audit(cookies, 'admin.logout', 'session');
   clearCookie(cookies);
   return json({ ok: true });
 };

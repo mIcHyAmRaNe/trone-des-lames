@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Select from 'react-select';
-import type { StylesConfig } from 'react-select';
+import type { StylesConfig, Theme } from 'react-select';
 import type { Lang } from '../../i18n';
 
 /**
@@ -85,8 +85,9 @@ export function usePalette(): Palette {
   return palette;
 }
 
-export const makeTheme = (p: Palette) => (t: any) => ({
+export const makeTheme = (p: Palette) => (t: Theme): Theme => ({
   ...t,
+  borderRadius: t.borderRadius ?? 4,
   colors: {
     ...t.colors,
     primary: p.gold,

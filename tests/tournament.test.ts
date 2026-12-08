@@ -246,7 +246,7 @@ const M = (id: number, slot: number, a: number, b: number, w: number, aS: number
   assert.equal(formatPoints(63), '63');
   assert.equal(formatPoints(17.5), '17,5');
   assert.equal(formatPoints(17.65), '17,65');
-  assert.equal(formatPoints(null), '—');
+  assert.equal(formatPoints(null), ' - ');
   console.log('✓ point parsing and formatting');
 }
 

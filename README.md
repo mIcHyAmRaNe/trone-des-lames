@@ -1,6 +1,6 @@
 # ⚔️ Le Trône des Lames
 
-Site officiel du tournoi RP **Le Trône des Lames** (Renaissance Kingdoms) — édition Classique — et de l'agenda des animations des royaumes.
+Site de joueurs du tournoi RP **Le Trône des Lames** (Renaissance Kingdoms) — édition Classique — et de l'agenda des animations des royaumes. Non officiel, non reconnu par Celsius Online.
 
 16 combattants · 4 groupes · 24 duels de poules · 8 qualifiés · 31 duels au total.
 
@@ -14,7 +14,7 @@ Site officiel du tournoi RP **Le Trône des Lames** (Renaissance Kingdoms) — �
 ## Démarrage
 
 ```bash
-npm install
+bun install               # bun.lock fait foi ; `npm install` fonctionne aussi
 cp .env.example .env      # renseigner ADMIN_PASSWORD et ADMIN_SECRET
 npm run dev               # http://localhost:4321
 ```
@@ -28,9 +28,11 @@ En dev, sans `.env`, le mot de passe admin par défaut est `trone`.
 |---|---|---|
 | `ADMIN_PASSWORD` | oui | Mot de passe de l'espace admin |
 | `ADMIN_SECRET` | oui | Clé de signature du cookie de session — sert aussi à chiffrer la session de la garde-robe |
+| `ADMIN_USER` | non | Identité journalisée dans le journal d'audit (défaut : `admin`) |
 | `TURSO_DATABASE_URL` | oui | `libsql://…` en prod, `file:local.db` en dev |
 | `TURSO_AUTH_TOKEN` | oui | Jeton Turso |
 | `RK_USERNAME` / `RK_PASS` | oui | Compte de service du site : connexion du jeu pour la garde-robe et pour `npm run catalog:refresh` |
+| `NOTIFY_WEBHOOK_URL` | non | Webhook (Discord ou compatible) notifiant propositions, signalements et animations en attente |
 
 ## Déploiement Vercel
 
@@ -150,6 +152,11 @@ Chaque ligne du catalogue propose un menu « ⋮ » : **Modifier** (même formul
 | `POST /api/submissions/<id>/approve` · `/reject` | validation admin |
 | `POST /api/reports` | signaler un objet (public, sans compte) |
 | `GET /api/reports?status=` · `POST /api/reports/<id>/close` | file des signalements, admin |
+| `GET /api/admin/editions` · `POST` | lister / créer une édition de tournoi, admin |
+| `GET /api/admin/audit?limit=` | journal des actions d'administration, admin |
+| `GET /api/admin/catalog/overrides` · `POST /api/admin/catalog/restore` | lister les modifications approuvées / revenir à la fiche de base, admin |
+
+Les actions d'administration (connexions, combattants, tirage, résultats, réinitialisations, modération) sont journalisées dans `admin_audit` avec l'acteur (`ADMIN_USER`) et la cible ; `/admin` affiche les 30 dernières. Les routes de tournoi acceptent `?slug=` pour gérer plusieurs éditions ; le sélecteur d'édition n'apparaît qu'à partir de la deuxième. Chaque modification approuvée du catalogue peut être annulée depuis `/admin/catalog` (« Restaurer » ramène la fiche du catalogue de base). Le délai anti-robot est mesuré côté serveur via un cookie signé posé par le middleware : le client ne peut plus l'inventer.
 
 Le cookie du jeu n'est jamais exposé au navigateur : seule la route `fiche` le manipule, côté serveur.
 

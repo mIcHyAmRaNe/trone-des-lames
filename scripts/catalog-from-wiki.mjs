@@ -609,6 +609,16 @@ for (const obj of objects.values()) {
   const rows = parseImageRows(panoPage.text);
   const elements = [...parseElements(panoPage.text), ...parsePackElements(panoPage.text)];
   decomposed.push({ name: obj.nameFr, elements: elements.map((e) => e.label) });
+  // Panoplie sans éléments listés : le tableau d'images donne les couleurs de
+  // l'ensemble. Une seule fiche, avec toutes ses déclinaisons (ex. les six
+  // teintes de « Panoplie Cueillette campagnarde »).
+  if (!elements.length) {
+    for (const sex of sexList) {
+      const assets = obj.assets[sex].length ? obj.assets[sex] : obj.assets.ANY;
+      items.push(makeItem(obj.nameFr, obj.nameEn, sex, assets, obj.categories, obj.section, 'simple'));
+    }
+    continue;
+  }
   const findRow = (label) => rows.find((r) => normalize(r.label) === normalize(label));
   const wholeRow = rows.find((r) => /entier/i.test(r.label));
   for (const el of elements) {

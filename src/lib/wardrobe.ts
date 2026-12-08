@@ -741,3 +741,187 @@ export function removeEntry(loadout: Loadout, slot: string, idItem: string): Loa
 export function countEquipped(loadout: Loadout): number {
   return Object.values(loadout).reduce((n, list) => n + list.length, 0);
 }
+
+// Lien de partage : le hash ne garde que l'identité de chaque objet (id de jeu
+// + teinte). Les 13 champs d'une EquipEntry se reconstruisent depuis le
+// catalogue à l'ouverture : un lien de 10 objets passe de ~4 700 à ~190 chars.
+// Le slot est déjà une clé du catalogue : inutile de le répéter dans le lien.
+export type SharedEntry = [id: string, declinaison: number];
+export interface SharedOutfit {
+  sexe: Sexe;
+  codeVisage: string;
+  entries: SharedEntry[];
+}
+
+// Encodage compact : binaire -> base64url. Format :
+// 1 octet : sexe (0=M, 1=F)
+// 21 octets : codeVisage (ASCII, 21 chars = 'M'/'F' + 20 digits)
+// 1 octet : nombre d'entrées (max 255)
+// Pour chaque entrée :
+//   variable : id (string) encodé en UTF-8, préfixé par sa longueur (1 octet si <256, sinon 2 octets)
+//   1 octet : déclinaison (0-255)
+function encodeOutfitBinary(shared: SharedOutfit): Uint8Array {
+  const parts: number[] = [];
+  // Sexe
+  parts.push(shared.sexe === 'F' ? 1 : 0);
+  // CodeVisage (21 chars ASCII)
+  const cv = shared.codeVisage.padEnd(21, '0').slice(0, 21);
+  for (let i = 0; i < 21; i++) parts.push(cv.charCodeAt(i));
+  // Nombre d'entrées
+  parts.push(Math.min(255, shared.entries.length));
+  // Entrées
+  for (const [id, decl] of shared.entries) {
+    const idBytes = new TextEncoder().encode(id);
+    if (idBytes.length > 65535) continue; // impossible
+    if (idBytes.length < 256) {
+      parts.push(idBytes.length);
+    } else {
+      parts.push(255, idBytes.length & 0xff, (idBytes.length >> 8) & 0xff);
+    }
+    parts.push(...idBytes);
+    parts.push(Math.min(255, decl));
+  }
+  return new Uint8Array(parts);
+}
+
+function decodeOutfitBinary(bytes: Uint8Array): SharedOutfit | null {
+  if (bytes.length < 23) return null; // 1 + 21 + 1 minimum
+  let i = 0;
+  const sexe: Sexe = bytes[i++] === 1 ? 'F' : 'M';
+  const cvChars: number[] = [];
+  for (let k = 0; k < 21; k++) cvChars.push(bytes[i++]);
+  const codeVisage = String.fromCharCode(...cvChars);
+  const entryCount = bytes[i++];
+  const entries: SharedEntry[] = [];
+  for (let e = 0; e < entryCount; e++) {
+    if (i >= bytes.length) return null;
+    let idLen = bytes[i++];
+    if (idLen === 255) {
+      if (i + 1 >= bytes.length) return null;
+      idLen = bytes[i] | (bytes[i + 1] << 8);
+      i += 2;
+    }
+    if (i + idLen > bytes.length) return null;
+    const id = new TextDecoder().decode(bytes.slice(i, i + idLen));
+    i += idLen;
+    if (i >= bytes.length) return null;
+    const decl = bytes[i++];
+    entries.push([id, decl]);
+  }
+  return { sexe, codeVisage, entries };
+}
+
+function toBase64Url(bytes: Uint8Array): string {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(hash: string): Uint8Array {
+  const b64 = hash.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function isEntry(v: unknown): v is EquipEntry {
+  return !!v && typeof v === 'object' && typeof (v as EquipEntry).idItem === 'string';
+}
+
+/** Anciens liens : le hash contenait le loadout complet, avec ou sans visage. */
+function entriesFromLoadout(raw: unknown): SharedEntry[] | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const out: SharedEntry[] = [];
+  for (const list of Object.values(raw as Record<string, unknown>)) {
+    if (!Array.isArray(list) || !list.every(isEntry)) return null;
+    for (const e of list) out.push([e.idItem, e.declinaison]);
+  }
+  return out;
+}
+
+export function encodeSharedOutfit(avatar: Avatar, loadout: Loadout, catalog: Catalog): string {
+  const sexe: Sexe = avatar.sexe === 'F' ? 'F' : 'M';
+  const byId = new Map(catalog.sexes[sexe].map((i) => [i.id, i]));
+  const entries: SharedEntry[] = [];
+  for (const list of Object.values(loadout)) {
+    for (const e of list) {
+      const id = byId.get(e.idItem)?.idItem ?? e.idItem;
+      entries.push([id, e.declinaison]);
+    }
+  }
+  const shared: SharedOutfit = {
+    sexe,
+    codeVisage: normalizeCodeVisage(avatar.codeVisage, sexe),
+    entries,
+  };
+  return toBase64Url(encodeOutfitBinary(shared));
+}
+
+export function decodeSharedOutfit(hash: string): SharedOutfit | null {
+  try {
+    const bytes = fromBase64Url(hash);
+    // Nouveau format binaire : commence par 0 ou 1 (sexe), puis 21 chars ASCII
+    if (bytes.length >= 23 && (bytes[0] === 0 || bytes[0] === 1)) {
+      const decoded = decodeOutfitBinary(bytes);
+      if (decoded) return decoded;
+    }
+    // Ancien format JSON
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    if (Array.isArray(parsed)) {
+      const [rawSexe, rawCode, rawEntries] = parsed;
+      if (!Array.isArray(rawEntries)) return null;
+      const entries: SharedEntry[] = [];
+      for (const row of rawEntries) {
+        if (!Array.isArray(row) || row.length !== 2) return null;
+        const [id, decl] = row;
+        if (typeof id !== 'string' || typeof decl !== 'number') return null;
+        entries.push([id, decl]);
+      }
+      const sexe: Sexe = rawSexe === 'F' ? 'F' : 'M';
+      return {
+        sexe,
+        codeVisage: typeof rawCode === 'string' ? normalizeCodeVisage(rawCode, sexe) : DEFAULT_CODE_VISAGE[sexe],
+        entries,
+      };
+    }
+    // Format précédent : { sexe, codeVisage, loadout } ou loadout nu.
+    if (parsed && typeof parsed === 'object') {
+      const p = parsed as Record<string, unknown>;
+      const entries = entriesFromLoadout(p.loadout ?? p);
+      if (!entries) return null;
+      const sexe: Sexe = p.sexe === 'F' ? 'F' : 'M';
+      return {
+        sexe,
+        codeVisage: typeof p.codeVisage === 'string'
+          ? normalizeCodeVisage(p.codeVisage, sexe)
+          : DEFAULT_CODE_VISAGE[sexe],
+        entries,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Reconstruit des EquipEntry complets à partir du catalogue de la garde-robe. */
+export function hydrateSharedOutfit(shared: SharedOutfit, catalog: Catalog): Loadout {
+  const items = catalog.sexes[shared.sexe] ?? [];
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const byGameId = new Map<string, CatalogItem[]>();
+  for (const it of items) {
+    if (!it.idItem) continue;
+    const bucket = byGameId.get(it.idItem) ?? [];
+    bucket.push(it);
+    byGameId.set(it.idItem, bucket);
+  }
+  const loadout: Loadout = {};
+  for (const [id, decl] of shared.entries) {
+    const candidates = byGameId.get(id) ?? [];
+    const item = candidates.find((it) => it.declinaisons.includes(decl)) ?? candidates[0] ?? byId.get(id);
+    if (!item) continue;
+    (loadout[item.slot] ??= []).push(entryFrom(item, decl));
+  }
+  return loadout;
+}

@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
-import Select, { components, type GroupBase } from "react-select";
+import Select, {
+  components,
+  type GroupBase,
+  type MenuListProps,
+  type NoticeProps,
+  type OptionProps,
+} from "react-select";
 import type { Lang } from "../../i18n";
 import { type CatalogItem, itemHaystack, itemLabel, shadeColor, slotLabel } from "../../lib/wardrobe";
 import { menuPortalStyle, selectClassNames } from "./selectTheme";
@@ -71,10 +77,10 @@ interface Meta {
   onResetInput: () => void;
 }
 
-function WikiOption(props: any) {
+function WikiOption(props: OptionProps<Opt, boolean>) {
   const o = props.data as Opt;
   const it = o.item;
-  const meta = props.selectProps.meta as Meta;
+  const meta = (props.selectProps as { meta?: Meta }).meta as Meta;
   if (!it) {
     return (
       <components.Option {...props}>
@@ -135,8 +141,8 @@ function WikiOption(props: any) {
   );
 }
 
-function CountMenuList(props: any) {
-  const meta = props.selectProps.meta as Meta;
+function CountMenuList(props: MenuListProps<Opt, boolean>) {
+  const meta = (props.selectProps as { meta?: Meta }).meta as Meta;
   return (
     <components.MenuList {...props}>
       <div>{props.children}</div>
@@ -158,8 +164,8 @@ function CountMenuList(props: any) {
   );
 }
 
-function NoMatch(props: any) {
-  const meta = props.selectProps.meta as Meta;
+function NoMatch(props: NoticeProps<Opt, boolean>) {
+  const meta = (props.selectProps as { meta?: Meta }).meta as Meta;
   return (
     <components.NoOptionsMessage {...props}>
       <p>{meta.lang === "en" ? "No items match." : "Aucun objet ne correspond."}</p>
@@ -279,7 +285,7 @@ export default function ItemPicker({
       unstyled
       inputId={id}
       options={grouped}
-      value={selectValue as any}
+      value={selectValue as Opt | Opt[] | null}
       onChange={handleChange}
       inputValue={input}
       onInputChange={(v, m) => {
@@ -302,7 +308,7 @@ export default function ItemPicker({
       styles={{ menuPortal: menuPortalStyle }}
       components={pickerComponents}
       {...{ meta }}
-      classNames={selectClassNames}
+      classNames={selectClassNames<Opt, boolean>()}
     />
   );
 }

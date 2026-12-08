@@ -64,7 +64,6 @@ const STR = {
     emptyStateTitle: 'Le registre est encore vide',
     emptyStateDesc: 'Aucune animation n\'est inscrite pour le moment. Les premières propositions apparaîtront ici après validation par l\'organisation.',
     proposeEvent: 'Proposer une animation',
-    periodLabel: (label: string) => label,
     monthInfo: (count: number, days: number) => `${count} animation${count > 1 ? 's' : ''} ◆ ${days} jours`,
     fullChronicle: 'Toute la chronique',
     emptyMonthTitle: (label: string) => `Aucune animation en ${label}`,
@@ -126,7 +125,6 @@ const STR = {
     emptyStateTitle: 'The register is still empty',
     emptyStateDesc: 'No events are registered yet. The first proposals will appear here after approval by the organisers.',
     proposeEvent: 'Propose an event',
-    periodLabel: (label: string) => label,
     monthInfo: (count: number, days: number) => `${count} event${count > 1 ? 's' : ''} ◆ ${days} days`,
     fullChronicle: 'Full chronicle',
     emptyMonthTitle: (label: string) => `No events in ${label}`,
@@ -297,7 +295,7 @@ function computeView(domain: Domain, period: string | null, today: string, lang:
         right,
         lane: 0,
         state: (isOngoing(event, today) ? 'ongoing' : whenOf(event, today)) as State,
-        clip: clipStart && clipEnd ? 'both' : clipStart ? 'start' : clipEnd ? 'end' : null,
+        clip: (clipStart && clipEnd ? 'both' : clipStart ? 'start' : clipEnd ? 'end' : null) as 'both' | 'start' | 'end' | null,
       };
     })
     .sort((a, b) => a.left - b.left || b.right - a.right);

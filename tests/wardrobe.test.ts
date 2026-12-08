@@ -8,6 +8,9 @@ import {
   categoryLabel,
   categoryOf,
   countEquipped,
+  decodeSharedOutfit,
+  encodeSharedOutfit,
+  hydrateSharedOutfit,
   entriesInCategory,
   entryFrom,
   familyOf,
@@ -21,8 +24,11 @@ import {
   slotLabel,
   toLoadout,
   upsert,
+  type Avatar,
   type Catalog,
   type CatalogItem,
+  type EquipEntry,
+  type Loadout,
 } from '../src/lib/wardrobe.ts';
 import {
   clearRkSession,
@@ -319,6 +325,44 @@ import {
   clearRkSession(cookies);
   assert.equal(readRkSession(cookies), null);
   console.log('✓ session chiffrée');
+}
+
+// --- 10. Lien de partage : court, et l'avatar complet survit à un nouvel onglet
+{
+  const catalog = JSON.parse(readFileSync('public/rk/catalog.json', 'utf8')) as Catalog;
+  const item = catalog.sexes.F.find((i) => i.idItem === '992' && i.declinaisons.includes(3))!;
+  const avatar: Avatar = {
+    login: 'Dame_Isabelle',
+    sexe: 'F',
+    codeVisage: 'F03000000001000000000',
+    equipement: [],
+  };
+  const loadout: Loadout = { [item.slot]: [entryFrom(item, 3)] };
+  const hash = encodeSharedOutfit(avatar, loadout, catalog);
+  assert.match(hash, /^[A-Za-z0-9_-]+$/, 'hash utilisable directement dans une URL');
+  assert.ok(hash.length < 200, `hash trop long : ${hash.length}`);
+
+  const shared = decodeSharedOutfit(hash);
+  assert.deepEqual(shared, {
+    sexe: 'F',
+    codeVisage: avatar.codeVisage,
+    entries: [['992', 3]],
+  });
+  const restored = hydrateSharedOutfit(shared!, catalog)[item.slot]?.[0];
+  assert.equal(restored?.nom, item.nom, 'l’asset est reconstruit depuis le catalogue');
+  assert.equal(restored?.declinaison, 3, 'la teinte choisie est conservée');
+  assert.deepEqual(restored?.zIndexCalques, item.zIndexCalques);
+
+  // Anciens liens : le loadout complet était encodé, le visage retombe au défaut M.
+  const old = Buffer.from(JSON.stringify({ sexe: 'F', codeVisage: avatar.codeVisage, loadout })).toString('base64url');
+  assert.deepEqual(decodeSharedOutfit(old), {
+    sexe: 'F',
+    codeVisage: avatar.codeVisage,
+    entries: [[item.id, 3]],
+  });
+
+  assert.equal(decodeSharedOutfit('!!!'), null, 'hash invalide ignoré');
+  console.log(`✓ lien de partage : ${hash.length} chars, tenue + visage + sexe`);
 }
 
 console.log('\nGarde-robe : tous les tests passent.');

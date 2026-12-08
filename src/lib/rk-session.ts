@@ -6,6 +6,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 import type { APIContext } from 'astro';
 // Extension explicite : les tests chargent ce fichier directement avec Node.
 import { rkLogin, rkFiche } from './rk.ts';
+import { appSecret, isProd } from './secret.ts';
 
 const COOKIE = 'tdl_rk';
 export const RK_SESSION_SECONDS = 60 * 60;
@@ -16,17 +17,10 @@ export type RkSession = {
   gameCookie: string;
 };
 
-function secret(): string {
-  const s = process.env.ADMIN_SECRET;
-  if (s) return s;
-  if (process.env.NODE_ENV === 'production') throw new Error('ADMIN_SECRET non défini');
-  return 'dev-secret-change-me';
-}
-
 // Clé dérivée : ADMIN_SECRET sert aussi à signer l'admin, mais les deux usages
 // ne partagent jamais la même clé.
 function key(): Uint8Array {
-  return createHash('sha256').update(`garde-robe:${secret()}`).digest();
+  return createHash('sha256').update(`garde-robe:${appSecret()}`).digest();
 }
 
 export function setRkSession(cookies: APIContext['cookies'], session: RkSession): void {
@@ -41,7 +35,7 @@ export function setRkSession(cookies: APIContext['cookies'], session: RkSession)
   cookies.set(COOKIE, value, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProd(),
     path: '/',
     maxAge: RK_SESSION_SECONDS,
   });

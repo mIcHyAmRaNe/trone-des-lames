@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { locale, nf, type Lang } from '../../i18n';
 import {
   CATEGORIES,
@@ -116,8 +116,8 @@ function buildRows(catalog: Catalog, lang: Lang): Row[] {
       sexes: [pair.m ? 'M' : null, pair.f ? 'F' : null].filter(Boolean) as Sex[],
       previews,
       group: item.group,
-      hasCdn: hasCdnAny,
-      hasZIndex: hasZIndexAny,
+      hasCdn: !!hasCdnAny,
+      hasZIndex: !!hasZIndexAny,
       zIndexCalques: zIndexParts.join(' | ') || ' - ',
       variants: item.declinaisons.length || 1,
       haystack: itemHaystack(item),
@@ -246,7 +246,9 @@ export default function CatalogTable({ lang = 'fr' }: { lang?: Lang }) {
     return present.has('Autres') ? [...keys, 'Autres'] : keys;
   }, [rows]);
 
-  const needle = query.trim().toLowerCase();
+  // La saisie reste fluide : le filtrage des ~2 000 lignes suit en tâche de fond.
+  const deferredQuery = useDeferredValue(query);
+  const needle = deferredQuery.trim().toLowerCase();
 
   /** Filtre toutes les dimensions SAUF celle passée en paramètre. */
   const filteredExcept = useCallback(
@@ -374,7 +376,7 @@ export default function CatalogTable({ lang = 'fr' }: { lang?: Lang }) {
       .filter((key) => groups.has(key))
       .map((key) => ({
         header: key === 'Autres' ? (lang === 'en' ? 'Other' : 'Autres') : categoryLabel(key, lang),
-        values: groups.get(key)!.sort((a, b) => a.localeCompare(b, locale)),
+        values: groups.get(key)!.sort((a, b) => a.localeCompare(b, locale(lang))),
       }));
     const bytes = buildCategoryXlsx(columns);
     const url = URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer], {

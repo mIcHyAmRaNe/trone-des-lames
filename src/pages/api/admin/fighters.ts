@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getDb, getEdition } from '../../../lib/db';
-import { isAdmin, json, unauthorized } from '../../../lib/auth';
+import { audit, isAdmin, json, unauthorized } from '../../../lib/auth';
 
 export const prerender = false;
 
@@ -20,14 +20,14 @@ function cleanName(raw: unknown) {
   return typeof raw === 'string' ? raw.trim().replace(/\s+/g, ' ').slice(0, MAX_NAME) : '';
 }
 
-export const POST: APIRoute = async ({ request, cookies }) => {
+export const POST: APIRoute = async ({ request, cookies, url }) => {
   if (!isAdmin(cookies)) return unauthorized();
 
   const body = (await request.json().catch(() => null)) as { name?: string } | null;
   const clean = cleanName(body?.name);
   if (!clean) return json({ error: 'Le nom du combattant est requis' }, 400);
 
-  const edition = await getEdition();
+  const edition = await getEdition(url.searchParams.get('slug') ?? undefined);
   const d = await getDb();
 
   const existing = await d.execute({
@@ -50,10 +50,11 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   if (r.rows.length === 0) {
     return json({ error: 'Seize combattants maximum : supprimez-en un avant d’en ajouter' }, 409);
   }
+  await audit(cookies, 'fighter.add', clean, `édition ${edition.slug}`);
   return json({ id: Number(r.rows[0].id) }, 201);
 };
 
-export const PATCH: APIRoute = async ({ request, cookies }) => {
+export const PATCH: APIRoute = async ({ request, cookies, url }) => {
   if (!isAdmin(cookies)) return unauthorized();
 
   const body = (await request.json().catch(() => null)) as { id?: number; name?: string } | null;
@@ -62,7 +63,7 @@ export const PATCH: APIRoute = async ({ request, cookies }) => {
   if (!Number.isInteger(id) || id <= 0) return json({ error: 'Combattant invalide' }, 400);
   if (!clean) return json({ error: 'Le nom du combattant est requis' }, 400);
 
-  const edition = await getEdition();
+  const edition = await getEdition(url.searchParams.get('slug') ?? undefined);
   const d = await getDb();
 
   const others = await d.execute({
@@ -89,6 +90,7 @@ export const PATCH: APIRoute = async ({ request, cookies }) => {
   });
   if (r.rowsAffected === 0) return json({ error: 'Combattant introuvable' }, 404);
 
+  await audit(cookies, 'fighter.rename', id, `${clean} (${edition.slug})`);
   return json({ ok: true });
 };
 
@@ -99,7 +101,7 @@ export const DELETE: APIRoute = async ({ url, cookies }) => {
   if (!Number.isInteger(id) || id <= 0) return json({ error: 'Identifiant requis' }, 400);
 
   const d = await getDb();
-  const edition = await getEdition();
+  const edition = await getEdition(url.searchParams.get('slug') ?? undefined);
   const started = await d.execute({
     sql: 'SELECT COUNT(*) AS n FROM matches WHERE edition_id = ?',
     args: [edition.id],
@@ -114,5 +116,6 @@ export const DELETE: APIRoute = async ({ url, cookies }) => {
   });
   if (r.rowsAffected === 0) return json({ error: 'Combattant introuvable' }, 404);
 
+  await audit(cookies, 'fighter.delete', id, `édition ${edition.slug}`);
   return json({ ok: true });
 };

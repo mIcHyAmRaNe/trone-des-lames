@@ -54,8 +54,10 @@ async function importBaseCatalog(): Promise<Catalog> {
   if (baseCatalog) return baseCatalog;
   if (basePromise) return basePromise;
   basePromise = (async () => {
-    const txt = await readFile(BASE_CATALOG_PATH, 'utf8');
-    baseCatalog = JSON.parse(txt) as Catalog;
+    // En prod le chemin disque n'existe pas (bundle Vercel sans public/) :
+    // importer le JSON l'inlinie dans la fonction serverless.
+    const mod = await import('../../public/rk/catalog.json', { with: { type: 'json' } });
+    baseCatalog = mod.default as Catalog;
     return baseCatalog;
   })();
   return basePromise;
@@ -380,6 +382,17 @@ export async function decideSubmission(id: string, status: 'approved' | 'rejecte
   const catalog = await loadMergedCatalog();
   const allItems = [...catalog.sexes.M, ...catalog.sexes.F];
 
+  // Tout est écrit en un seul batch : overrides + statut, ou rien.
+  const statements: { sql: string; args: InArgs }[] = [];
+  const upsert = (sexe: string, item: CatalogItem) => {
+    statements.push({
+      sql: `INSERT INTO catalog_overrides (sexe, item_id, item, submission_id, updated_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(sexe, item_id) DO UPDATE SET item = excluded.item, submission_id = excluded.submission_id, updated_at = excluded.updated_at`,
+      args: [sexe, item.id, JSON.stringify(item), id, now],
+    });
+  };
+
   if (row.kind === 'edit' && row.item_id) {
     const baseItem = allItems.find(it => it.id === row.item_id);
     if (!baseItem) return null;
@@ -401,12 +414,7 @@ export async function decideSubmission(id: string, status: 'approved' | 'rejecte
         dependPostureMainD: payload.dependPostureMainD,
         slotsMasques: payload.slotsMasques,
       };
-      await d.execute({
-        sql: `INSERT INTO catalog_overrides (sexe, item_id, item, submission_id, updated_at)
-              VALUES (?, ?, ?, ?, ?)
-              ON CONFLICT(sexe, item_id) DO UPDATE SET item = excluded.item, submission_id = excluded.submission_id, updated_at = excluded.updated_at`,
-        args: [sexe, updated.id, JSON.stringify(updated), id, now],
-      });
+      upsert(sexe, updated);
     }
   } else {
     // Create
@@ -437,19 +445,17 @@ export async function decideSubmission(id: string, status: 'approved' | 'rejecte
         nameEn: payload.nameEn,
         nameFr: payload.nameFr,
       };
-      await d.execute({
-        sql: `INSERT INTO catalog_overrides (sexe, item_id, item, submission_id, updated_at)
-              VALUES (?, ?, ?, ?, ?)
-              ON CONFLICT(sexe, item_id) DO UPDATE SET item = excluded.item, submission_id = excluded.submission_id, updated_at = excluded.updated_at`,
-        args: [sexe, finalId, JSON.stringify(newItem), id, now],
-      });
+      upsert(sexe, newItem);
     }
   }
 
-  await d.execute({
-    sql: 'UPDATE catalog_submissions SET status = ?, decided_by = ?, decided_at = ?, admin_note = ? WHERE id = ?',
+  statements.push({
+    sql: `UPDATE catalog_submissions SET status = ?, decided_by = ?, decided_at = ?, admin_note = ?
+          WHERE id = ? AND status = 'pending'`,
     args: [status, by, now, note ?? null, id],
   });
+
+  await d.batch(statements, 'write');
 
   return { ...row, status, decided_by: by, decided_at: now, admin_note: note, payload, before: row.before ? JSON.parse(row.before) : null } as unknown as Submission;
 }
@@ -539,4 +545,43 @@ export async function closeReport(id: string): Promise<Report | null> {
     args: ['closed', now, id],
   });
   return toReport({ ...row, status: 'closed', closed_at: now });
+}
+
+// --- Overrides approuvés : liste et retour à la base ---
+
+export type OverrideEntry = {
+  sexe: Sexe;
+  itemId: string;
+  item: CatalogItem;
+  submissionId: string | null;
+  updatedAt: string;
+};
+
+export async function listOverrides(): Promise<OverrideEntry[]> {
+  const d = await getDb();
+  const r = await d.execute({
+    sql: 'SELECT sexe, item_id, item, submission_id, updated_at FROM catalog_overrides ORDER BY updated_at DESC',
+    args: [],
+  });
+  return (r.rows as unknown as OverrideRow[]).map((row) => ({
+    sexe: row.sexe,
+    itemId: row.item_id,
+    item: JSON.parse(row.item) as CatalogItem,
+    submissionId: row.submission_id,
+    updatedAt: row.updated_at,
+  }));
+}
+
+/** Supprime les overrides d'un objet : le catalogue de base reprend la main. */
+export async function restoreOverride(itemId: string, sexes: Sexe[]): Promise<number> {
+  const d = await getDb();
+  let removed = 0;
+  for (const sexe of sexes) {
+    const r = await d.execute({
+      sql: 'DELETE FROM catalog_overrides WHERE sexe = ? AND item_id = ?',
+      args: [sexe, itemId],
+    });
+    removed += r.rowsAffected;
+  }
+  return removed;
 }

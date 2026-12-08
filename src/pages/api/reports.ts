@@ -1,26 +1,14 @@
 import type { APIRoute } from 'astro';
-import { isAdmin, clientIp } from '../../lib/auth.js';
+import { audit, clientIp, isAdmin } from '../../lib/auth.js';
+import { checkLimit, isTooFast, noteHit } from '../../lib/abuse.js';
+import { notify } from '../../lib/notify.js';
 import { createReport, listReports } from '../../lib/catalog-store.js';
 import type { ReportRequest } from '../../lib/catalog-submit.js';
 import type { Lang } from '../../i18n/index.js';
 
-/** Plafond par instance, comme le frein de connexion admin : 10 signalements / heure / IP. */
+/** Plafond partagé (Turso) : 10 signalements / heure / IP. */
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_WINDOW = 10;
-const hits = new Map<string, number[]>();
-
-function allow(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= MAX_PER_WINDOW) {
-    hits.set(ip, recent);
-    return false;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 1000) hits.clear();
-  return true;
-}
 
 export const GET: APIRoute = async ({ cookies, url }) => {
   if (!isAdmin(cookies)) return Response.json({ error: 'forbidden' }, { status: 403 });
@@ -28,7 +16,7 @@ export const GET: APIRoute = async ({ cookies, url }) => {
   return Response.json(await listReports(status));
 };
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request, cookies, locals }) => {
   const lang: Lang = (locals as { lang?: Lang }).lang ?? 'fr';
   let body: ReportRequest;
   try {
@@ -39,7 +27,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!body || typeof body !== 'object' || !body.itemId) {
     return Response.json({ error: 'invalid item' }, { status: 400 });
   }
-  if (!allow(clientIp(request))) {
+  if (body.website && body.website.trim() !== '') {
+    return Response.json({ error: 'bot' }, { status: 400 });
+  }
+  if (isTooFast(cookies)) {
+    return Response.json({ error: 'bot' }, { status: 400 });
+  }
+
+  const ip = clientIp(request);
+  if (await checkLimit(`report:${ip}`, MAX_PER_WINDOW)) {
     return Response.json({ error: 'rate-limited' }, { status: 429 });
   }
 
@@ -48,5 +44,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const status = result.error === 'bot' || result.error === 'invalid item' ? 400 : 409;
     return Response.json(result, { status });
   }
+  await noteHit(`report:${ip}`, WINDOW_MS);
+  await audit(`ip:${ip}`, 'report.create', result.id, body.itemId);
+  notify(`Nouveau signalement catalogue : ${body.itemId} (${body.reason}).`);
   return Response.json({ ok: true, id: result.id });
 };

@@ -1,35 +1,19 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import type { APIContext } from 'astro';
+import { getDb } from './db.ts';
+import { checkLimit, noteHit } from './abuse.ts';
+import { adminPassword, adminUser, appSecret, isProd } from './secret.ts';
 
 const COOKIE = 'tdl_admin';
 const MAX_AGE = 60 * 60 * 12;
 const MAX_ATTEMPTS = 5;
 const ATTEMPT_WINDOW = 15 * 60 * 1000;
 
-function secret() {
-  const s = process.env.ADMIN_SECRET;
-  if (s) return s;
-  if (import.meta.env.PROD) throw new Error('ADMIN_SECRET non défini');
-  return 'dev-secret-change-me';
-}
-
-function password() {
-  const p = process.env.ADMIN_PASSWORD;
-  if (p) return p;
-  if (import.meta.env.PROD) throw new Error('ADMIN_PASSWORD non défini');
-  return 'trone';
-}
-
-/** Part of the cookie signature, so changing the password logs everyone out. */
-function fingerprint() {
-  return createHash('sha256').update(password()).digest('hex').slice(0, 16);
-}
-
 function sign(payload: string) {
-  return createHmac('sha256', secret()).update(payload).digest('hex');
+  return createHmac('sha256', appSecret()).update(payload).digest('hex');
 }
 
-/** Constant-time compare that also hides the length of the expected value. */
+/** Comparaison à temps constant, longueur de la valeur attendue masquée. */
 function sameSecret(a: string, b: string) {
   return timingSafeEqual(
     createHash('sha256').update(a).digest(),
@@ -37,12 +21,18 @@ function sameSecret(a: string, b: string) {
   );
 }
 
+/** Le mot de passe change déconnecte tout le monde via son empreinte dans la signature. */
+function fingerprint() {
+  return createHash('sha256').update(adminPassword()).digest('hex').slice(0, 16);
+}
+
 export function issueCookie(c: APIContext['cookies']) {
   const exp = String(Date.now() + MAX_AGE * 1000);
-  c.set(COOKIE, `${exp}.${sign(`${exp}.${fingerprint()}`)}`, {
+  const user = adminUser();
+  c.set(COOKIE, `${exp}.${user}.${sign(`${exp}.${user}.${fingerprint()}`)}`, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: import.meta.env.PROD,
+    secure: isProd(),
     path: '/',
     maxAge: MAX_AGE,
   });
@@ -53,21 +43,26 @@ export function clearCookie(c: APIContext['cookies']) {
 }
 
 export function isAdmin(c: APIContext['cookies']): boolean {
+  return adminIdentity(c) !== null;
+}
+
+/** Identité signée de l'opérateur, utilisée par le journal d'audit. */
+export function adminIdentity(c: APIContext['cookies']): string | null {
   const raw = c.get(COOKIE)?.value;
-  if (!raw) return false;
-  const [exp, sig] = raw.split('.');
-  if (!exp || !sig) return false;
-  if (Number(exp) < Date.now()) return false;
-  return sameSecret(sig, sign(`${exp}.${fingerprint()}`));
+  if (!raw) return null;
+  const [exp, user, sig] = raw.split('.');
+  if (!exp || !user || !sig) return null;
+  if (Number(exp) < Date.now()) return null;
+  return sameSecret(sig, sign(`${exp}.${user}.${fingerprint()}`)) ? user : null;
 }
 
 export function checkPassword(input: string) {
-  return sameSecret(input, password());
+  return sameSecret(input, adminPassword());
 }
 
 /**
- * Best-effort brute-force brake. Vercel overwrites both headers, so the IP
- * cannot be spoofed there; on another host this is only an approximation.
+ * Sur Vercel les en-têtes sont réécrits ; ailleurs ils sont approximatifs et
+ * peuvent être forgés. Le compteur reste partagé via Turso, pas par instance.
  */
 export function clientIp(request: Request) {
   return (
@@ -77,38 +72,38 @@ export function clientIp(request: Request) {
   );
 }
 
-/** In-memory per instance: a global limit would need the WAF or a shared store. */
-const attempts = new Map<string, { n: number; reset: number }>();
-
-export function loginBlocked(ip: string): boolean {
-  const a = attempts.get(ip);
-  if (!a) return false;
-  if (Date.now() > a.reset) {
-    attempts.delete(ip);
-    return false;
-  }
-  return a.n >= MAX_ATTEMPTS;
+export async function loginBlocked(ip: string): Promise<boolean> {
+  return checkLimit(`login:${ip}`, MAX_ATTEMPTS);
 }
 
-export function noteLoginFailure(ip: string) {
-  const now = Date.now();
-  const a = attempts.get(ip);
-  if (!a || now > a.reset) {
-    if (attempts.size > 1000) attempts.clear();
-    attempts.set(ip, { n: 1, reset: now + ATTEMPT_WINDOW });
-    return;
-  }
-  a.n += 1;
+export async function noteLoginFailure(ip: string): Promise<void> {
+  await noteHit(`login:${ip}`, ATTEMPT_WINDOW);
 }
 
-export function noteLoginSuccess(ip: string) {
-  attempts.delete(ip);
+export async function noteLoginSuccess(ip: string): Promise<void> {
+  const d = await getDb();
+  await d.execute({ sql: 'DELETE FROM rate_limits WHERE key = ?', args: [`login:${ip}`] });
+}
+
+/** Journal d'audit : chaque action admin porte un acteur et une cible. */
+export async function audit(
+  c: APIContext['cookies'] | string,
+  action: string,
+  target?: string | number | null,
+  detail?: string | null,
+): Promise<void> {
+  const actor = typeof c === 'string' ? c : adminIdentity(c) ?? 'anonymous';
+  const d = await getDb();
+  await d.execute({
+    sql: 'INSERT INTO admin_audit (actor, action, target, detail) VALUES (?, ?, ?, ?)',
+    args: [actor, action, target == null ? null : String(target), detail ?? null],
+  });
 }
 
 export function unauthorized() {
   return new Response(JSON.stringify({ error: 'Non autorisé' }), {
     status: 401,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
   });
 }
 

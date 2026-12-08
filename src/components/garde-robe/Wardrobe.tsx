@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import Select, { components } from "react-select";
+import Select, { components, type OptionProps } from "react-select";
 import type { Lang } from "../../i18n";
 import { dotStyles, menuPortalStyle, selectClassNames } from "./selectTheme";
 import SelectField from "../ui/Select";
@@ -19,6 +19,7 @@ import {
   type EquipEntry,
   type Loadout,
   type Sexe,
+  type SharedOutfit,
   BODY_FIELDS,
   CATEGORIES,
   assetStyleNumber,
@@ -26,6 +27,9 @@ import {
   FAMILIES,
   categoryLabel,
   codeVisageValue,
+  decodeSharedOutfit,
+  encodeSharedOutfit,
+  hydrateSharedOutfit,
   normalizeCodeVisage,
   setCodeVisageSex,
   setCodeVisageValue,
@@ -50,8 +54,14 @@ import CatalogInfo from "./CatalogInfo";
 
 declare global {
   interface Window {
-    RAR?: { Midas: any };
+    RAR?: { Midas?: MidasEngine };
   }
+}
+
+/** Surface du moteur de portrait réellement utilisée par la garde-robe. */
+interface MidasEngine {
+  racine: string;
+  genereApercuDepuisJSON: (json: string, apercuSeul: boolean) => HTMLElement;
 }
 
 // Les calques passent par le proxy du site, pas par le CDN du jeu : un asset
@@ -59,6 +69,7 @@ declare global {
 // Chrome), alors que /api/calque renvoie un pixel transparent à la place.
 const CALQUE_ROOT = "/api/calque/";
 const OUTFITS_KEY = "tdl.garde-robe.tenues";
+
 /** Position du style de cheveux dans le code visage (voir BODY_FIELDS). */
 const HAIR_INDEX = BODY_FIELDS.find((f) => f.key === "cheveux")?.index ?? 11;
 const SEEN_KEY = "tdl.garde-robe.personnages";
@@ -120,8 +131,8 @@ interface CodeMeta {
   onPreview?: (value: number | null) => void;
 }
 
-function CodeOptionRow(props: any) {
-  const meta = props.selectProps.meta as CodeMeta;
+function CodeOptionRow(props: OptionProps<CodeOpt>) {
+  const meta = (props.selectProps as { meta?: CodeMeta }).meta ?? {};
   const number = Number(props.data.value);
   // Survol = aperçu, sans rien engager ; le pointeur parti, le personnage
   // retrouve ses valeurs réelles.
@@ -172,7 +183,7 @@ function NumberSelect({
       }}
       onMenuClose={() => onPreview(null)}
       components={codeComponents}
-      classNames={selectClassNames}
+      classNames={selectClassNames<CodeOpt>()}
       menuPosition="fixed"
       menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
       styles={{ menuPortal: menuPortalStyle }}
@@ -258,6 +269,9 @@ const STR = {
       "Aucune tenue enregistrée pour l'instant. Composez-la, nommez-la, conservez-la : elle restera sur cet appareil.",
     deleteOutfit: (name: string) => `Supprimer la tenue ${name}`,
     delete: "Supprimer",
+    share: "Partager",
+    shareCopied: "Lien de la tenue copié dans le presse-papiers.",
+    shareBlocked: "Le lien n'a pas pu être copié.",
   },
   en: {
     loading: "Loading the catalogue…",
@@ -321,6 +335,9 @@ const STR = {
       "No outfits saved yet. Put one together, name it, save it: it stays on this device.",
     deleteOutfit: (name: string) => `Delete outfit ${name}`,
     delete: "Delete",
+    share: "Share",
+    shareCopied: "Outfit link copied to the clipboard.",
+    shareBlocked: "The link could not be copied.",
   },
 };
 
@@ -488,6 +505,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
   const [who, setWho] = useState("");
   const [seen, setSeen] = useState<string[]>([]);
   const [engineReady, setEngineReady] = useState(false);
+  const [sharedPending, setSharedPending] = useState<SharedOutfit | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -528,6 +546,33 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
       /* données corrompues  -  on repart à vide */
     }
   }, []);
+
+  // Lien partagé : #tenue=… précharge l'avatar complet (tenue, visage, sexe),
+  // sans toucher au localStorage ni aux tenues enregistrées.
+  useEffect(() => {
+    const m = window.location.hash.match(/^#tenue=([A-Za-z0-9_-]+)$/);
+    if (!m) return;
+    console.log('[share] hash trouvé', m[1].slice(0, 50));
+    const shared = decodeSharedOutfit(m[1]);
+    if (!shared) {
+      console.log('[share] decode échoué');
+      return;
+    }
+    console.log('[share] décodé', { sexe: shared.sexe, entries: shared.entries.length });
+    setAvatar((a) => ({ ...a, sexe: shared.sexe, codeVisage: shared.codeVisage }));
+    setSharedPending(shared);
+  }, []);
+
+  // Le catalogue arrive après le hash : c'est là qu'on reconstruit les fiches
+  // complètes des objets partagés (id de jeu + teinte -> EquipEntry).
+  useEffect(() => {
+    if (!sharedPending || !catalog) return;
+    console.log('[share] hydratation', { catalogue: !!catalog, sexe: sharedPending.sexe });
+    const loadout = hydrateSharedOutfit(sharedPending, catalog);
+    console.log('[share] loadout hydraté', Object.keys(loadout).length, 'slots', Object.values(loadout).flat().length, 'objets');
+    setLoadout(loadout);
+    setSharedPending(null);
+  }, [sharedPending, catalog]);
 
   const sexe: Sexe = avatar.sexe === "F" ? "F" : "M";
   const avatarName = avatar.login || s.defaultModel;
@@ -588,6 +633,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
     Midas.racine = CALQUE_ROOT;
     stage.replaceChildren();
     const equipement = Object.values(shown).flat();
+    console.log('[render] Midas draw', { equipement: equipement.length, avatar: shownAvatar.sexe, codeVisage: shownAvatar.codeVisage.slice(0, 10) });
     // Seul `equipement` est réécrit  -  codeVisage (corps, visage, cheveux) est
     // celui du personnage et reste intact. C'est tout le truc.
     stage.appendChild(
@@ -798,6 +844,21 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
     }
   }
 
+  function shareOutfit() {
+    if (!catalog) return;
+    const hash = encodeSharedOutfit(avatar, loadout, catalog);
+    const url = `${window.location.origin}${window.location.pathname}#tenue=${hash}`;
+    console.log('[share] généré', { hashLen: hash.length, urlLen: url.length, hash: hash.slice(0, 50) });
+    if (!navigator.clipboard) {
+      setMessage(s.shareBlocked);
+      return;
+    }
+    navigator.clipboard.writeText(url).then(
+      () => setMessage(s.shareCopied),
+      () => setMessage(s.shareBlocked),
+    );
+  }
+
   function saveOutfit() {
     const name = outfitName.trim();
     if (!name) {
@@ -920,7 +981,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
             isClearable={false}
             menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
             styles={shadeStyles}
-            classNames={{ ...selectClassNames, container: () => "w-16 flex-none" }}
+            classNames={{ ...selectClassNames<ShadeOpt>(), container: () => "w-16 flex-none" }}
           />
         )}
       </div>
@@ -1246,8 +1307,32 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
                   {s.engineLoading}
                 </p>
               )}
-              <div className="mt-2 flex gap-2">
-                <button onClick={exportPng} className={ghostSm + " flex-1"}>
+              <div className="mt-2 flex flex-col gap-2">
+                <div className="flex gap-2">
+                  <button onClick={exportPng} className={ghostSm + " flex-1"}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-3.5 w-3.5 flex-none"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                    </svg>
+                    {s.export}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setLoadout(toLoadout(avatar.equipement, items));
+                      setHover(null);
+                    }}
+                    className={ghostSm + " flex-1"}
+                  >
+                    {s.reset}
+                  </button>
+                </div>
+                <button onClick={shareOutfit} className={ghostSm}>
                   <svg
                     viewBox="0 0 24 24"
                     className="h-3.5 w-3.5 flex-none"
@@ -1256,18 +1341,9 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
                     strokeWidth="1.8"
                     aria-hidden="true"
                   >
-                    <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                    <path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3" />
                   </svg>
-                  {s.export}
-                </button>
-                <button
-                  onClick={() => {
-                    setLoadout(toLoadout(avatar.equipement, items));
-                    setHover(null);
-                  }}
-                  className={ghostSm + " flex-1"}
-                >
-                  {s.reset}
+                  {s.share}
                 </button>
               </div>
             </div>

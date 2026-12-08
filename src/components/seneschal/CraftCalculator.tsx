@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import Select from "react-select";
+import Select, { type CSSObjectWithLabel, type OptionProps, type SingleValue } from "react-select";
 import {
   computeCraftProduction,
   craftRecipeOutput,
@@ -27,6 +27,9 @@ const formatDuration = (hours: number): string => {
   return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, "0")}`;
 };
 
+type Opt = { value: string; label: string };
+const menuPortal = (base: CSSObjectWithLabel) => ({ ...base, zIndex: 70 });
+
 const selectClassNames = {
   container: () => "mt-1.5 min-w-0",
   control: () =>
@@ -37,7 +40,7 @@ const selectClassNames = {
   menu: () => "mt-1.5 overflow-hidden border border-gold/25 bg-ink-3 shadow-deep",
   menuList: () => "max-h-72 overflow-y-auto py-1",
   groupHeading: () => "px-2.5 py-1 text-[0.5rem] uppercase tracking-[0.14em] text-gold/60",
-  option: (state: any) =>
+  option: (state: OptionProps<Opt, false>) =>
     `cursor-pointer px-2.5 py-1.5 text-sm transition-colors ${
       state.isFocused ? "bg-gold/15 text-gold-light" : "text-parchment"
     }`,
@@ -114,12 +117,12 @@ export default function CraftCalculator({ craft }: { craft: CraftShop }) {
                 inputId="craft-prod"
                 options={groups}
                 value={selectedOption}
-                onChange={(option: any) => setRecipeName(option?.value ?? recipe.name)}
+                onChange={(option: SingleValue<Opt>) => setRecipeName(option?.value ?? recipe.name)}
                 isSearchable
                 isClearable={false}
                 menuPlacement="auto"
                 menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
-                styles={{ menuPortal: (base: any) => ({ ...base, zIndex: 70 }) }}
+                styles={{ menuPortal }}
                 classNames={selectClassNames}
                 placeholder="Choisissez une recette..."
               />

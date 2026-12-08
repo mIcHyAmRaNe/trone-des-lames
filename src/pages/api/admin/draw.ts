@@ -1,14 +1,14 @@
 import type { APIRoute } from 'astro';
 import { getDb, getEdition, type Fighter } from '../../../lib/db';
-import { isAdmin, json, unauthorized } from '../../../lib/auth';
+import { audit, isAdmin, json, unauthorized } from '../../../lib/auth';
 import { GROUPS, groupPairings } from '../../../lib/tournament';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ cookies }) => {
+export const POST: APIRoute = async ({ cookies, url }) => {
   if (!isAdmin(cookies)) return unauthorized();
 
-  const edition = await getEdition();
+  const edition = await getEdition(url.searchParams.get('slug') ?? undefined);
   const d = await getDb();
 
   const existing = await d.execute({
@@ -62,5 +62,6 @@ export const POST: APIRoute = async ({ cookies }) => {
     if (String(e).includes('UNIQUE')) return json({ error: 'Le tirage a déjà eu lieu' }, 409);
     throw e;
   }
+  await audit(cookies, 'tournament.draw', edition.slug, `${fighters.length} combattants`);
   return json({ ok: true });
 };

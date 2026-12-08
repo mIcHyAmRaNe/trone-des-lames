@@ -1,14 +1,14 @@
 import type { APIRoute } from 'astro';
 import { getDb, getEdition, type Match } from '../../../lib/db';
-import { isAdmin, json, unauthorized } from '../../../lib/auth';
-import { ValidationError, resolveResult, resultStatement, syncBracket } from '../../../lib/save-match';
+import { audit, isAdmin, json, unauthorized } from '../../../lib/auth';
+import { ValidationError, resolveResult, resultStatement, syncBracket, type MatchInput } from '../../../lib/save-match';
 
 export const prerender = false;
 
 type Item = { id?: number; aScore?: unknown; bScore?: unknown; forfeit?: boolean; forfeitLoserId?: number | null };
 
 /** Accepts one result `{id,...}` or a batch `{results:[{id,...}]}`. */
-export const POST: APIRoute = async ({ request, cookies }) => {
+export const POST: APIRoute = async ({ request, cookies, url }) => {
   if (!isAdmin(cookies)) return unauthorized();
 
   const payload = (await request.json().catch(() => null)) as (Item & { results?: Item[] }) | null;
@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   if (items.length === 0) return json({ error: 'Aucun résultat à enregistrer' }, 400);
   if (items.length > 64) return json({ error: 'Trop de résultats en une fois' }, 400);
 
-  const edition = await getEdition();
+  const edition = await getEdition(url.searchParams.get('slug') ?? undefined);
   const d = await getDb();
 
   const ids = items.map((i) => Number(i.id));
@@ -57,7 +57,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     for (const item of items) {
       const match = byId.get(Number(item.id))!;
-      resolved.push({ match, res: resolveResult(match, item) });
+      resolved.push({ match, res: resolveResult(match, item as MatchInput) });
     }
   } catch (e) {
     if (e instanceof ValidationError) {
@@ -72,5 +72,6 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
   if (hasBracket) await syncBracket(edition.id);
 
+  await audit(cookies, 'match.result', edition.slug, `${resolved.length} duel(s)`);
   return json({ ok: true, saved: resolved.length });
 };

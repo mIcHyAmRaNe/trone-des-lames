@@ -133,6 +133,15 @@ const STR = {
     resetAllConfirm: 'Tout effacer ? Combattants, groupes et résultats seront supprimés.',
     tournamentReset: 'Tournoi réinitialisé',
     resetAll: 'Tout réinitialiser',
+    edition: 'Édition',
+    auditTitle: 'Journal des actions',
+    auditEmpty: 'Aucune action enregistrée.',
+    overridesTitle: 'Modifications approuvées',
+    overridesEmpty: 'Aucune modification approuvée.',
+    restore: 'Restaurer',
+    restoreConfirm: 'Revenir à la fiche du catalogue de base pour cet objet ?',
+    restored: 'Fiche de base restaurée',
+    restoreFailed: 'Restauration impossible',
   },
   en: {
     sessionExpired: 'Session expired. Please sign in again.',
@@ -254,6 +263,15 @@ const STR = {
     resetAllConfirm: 'Clear everything? Fighters, groups and results will be deleted.',
     tournamentReset: 'Tournament reset',
     resetAll: 'Reset everything',
+    edition: 'Edition',
+    auditTitle: 'Action log',
+    auditEmpty: 'No action recorded yet.',
+    overridesTitle: 'Approved changes',
+    overridesEmpty: 'No approved change yet.',
+    restore: 'Restore',
+    restoreConfirm: 'Revert this item to the base catalogue entry?',
+    restored: 'Base entry restored',
+    restoreFailed: 'Could not restore',
   },
 };
 
@@ -351,6 +369,8 @@ export default function Admin({ view, lang = 'fr' }: { view: AdminView; lang?: L
   const [state, setState] = useState<TournamentState | null>(null);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
   const [pendingCounts, setPendingCounts] = useState<PendingCounts>({ catalog: 0, agenda: 0 });
+  const [slug, setSlug] = useState('classique');
+  const [editions, setEditions] = useState<{ slug: string; name: string }[]>([]);
 
   async function fetchPendingCounts() {
     try {
@@ -379,8 +399,15 @@ export default function Admin({ view, lang = 'fr' }: { view: AdminView; lang?: L
 
   const refresh = useCallback(async () => {
     if (!isTournoi) return;
-    setState((await api('/api/tournament?slug=classique', undefined, lang)) as TournamentState);
-  }, [isTournoi, lang]);
+    setState((await api(`/api/tournament?slug=${encodeURIComponent(slug)}`, undefined, lang)) as TournamentState);
+  }, [isTournoi, lang, slug]);
+
+  useEffect(() => {
+    if (!authed || !isTournoi) return;
+    api('/api/admin/editions', undefined, lang)
+      .then((d: { editions?: { slug: string; name: string }[] }) => setEditions(d.editions ?? []))
+      .catch(() => setEditions([]));
+  }, [authed, isTournoi, lang]);
 
   useEffect(() => {
     api('/api/admin/session', undefined, lang)
@@ -492,14 +519,35 @@ export default function Admin({ view, lang = 'fr' }: { view: AdminView; lang?: L
       {view === 'wiki' ? (
         <WikiCatalogAdmin lang={lang} />
       ) : view === 'catalog' ? (
-        <CatalogAdmin lang={lang} onPendingChange={fetchPendingCounts} />
+        <>
+          <CatalogAdmin lang={lang} onPendingChange={fetchPendingCounts} />
+          <OverridesPanel lang={lang} />
+        </>
       ) : isTournoi ? (
         <>
-          {state && <Fighters state={state} run={run} lang={lang} />}
-          {state && <DrawPanel state={state} run={run} lang={lang} />}
-          {state && <DuelPanel state={state} run={run} phase="group" lang={lang} />}
-          {state && <DuelPanel state={state} run={run} phase="bracket" lang={lang} />}
-          {state && <ResetPanel run={run} lang={lang} />}
+          {editions.length > 1 && (
+            <div className="flex items-center gap-3">
+              <label htmlFor="edition-select" className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-parchment-dim">
+                {s.edition}
+              </label>
+              <select
+                id="edition-select"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                className="border border-gold/25 bg-ink px-2 py-1.5 text-sm text-parchment"
+              >
+                {editions.map((ed) => (
+                  <option key={ed.slug} value={ed.slug}>{ed.name}</option>
+                ))}
+              </select>
+            </div>
+          )}
+          {state && <Fighters state={state} run={run} slug={slug} lang={lang} />}
+          {state && <DrawPanel state={state} run={run} slug={slug} lang={lang} />}
+          {state && <DuelPanel state={state} run={run} phase="group" slug={slug} lang={lang} />}
+          {state && <DuelPanel state={state} run={run} phase="bracket" slug={slug} lang={lang} />}
+          {state && <ResetPanel run={run} slug={slug} lang={lang} />}
+          <AuditPanel lang={lang} />
         </>
       ) : (
         <Agenda run={run} lang={lang} />
@@ -635,7 +683,7 @@ function Section({
   );
 }
 
-function Fighters({ state, run, lang = 'fr' }: { state: TournamentState; run: Run; lang?: Lang }) {
+function Fighters({ state, run, slug, lang = 'fr' }: { state: TournamentState; run: Run; slug: string; lang?: Lang }) {
   const s = STR[lang];
   const [name, setName] = useState('');
   const [error, setError] = useState('');
@@ -663,7 +711,7 @@ function Fighters({ state, run, lang = 'fr' }: { state: TournamentState; run: Ru
       return;
     }
     try {
-      await api('/api/admin/fighters', { method: 'POST', body: JSON.stringify({ name: value }) }, lang);
+      await api(`/api/admin/fighters?slug=${encodeURIComponent(slug)}`, { method: 'POST', body: JSON.stringify({ name: value }) }, lang);
       setName('');
       setError('');
       await run(async () => {}, s.registered(value));
@@ -750,7 +798,7 @@ function Fighters({ state, run, lang = 'fr' }: { state: TournamentState; run: Ru
                       className="flex-none text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gold"
                       onClick={async () => {
                         try {
-                          await api('/api/admin/fighters', { method: 'PATCH', body: JSON.stringify({ id: f.id, name: editName.trim() }) }, lang);
+                          await api(`/api/admin/fighters?slug=${encodeURIComponent(slug)}`, { method: 'PATCH', body: JSON.stringify({ id: f.id, name: editName.trim() }) }, lang);
                           setEditing(null);
                           setEditError('');
                           await run(async () => {}, s.nameChanged);
@@ -796,7 +844,7 @@ function Fighters({ state, run, lang = 'fr' }: { state: TournamentState; run: Ru
                         aria-label={s.deleteName(f.name)}
                         className="flex-none text-[0.625rem] uppercase tracking-[0.1em] text-blood transition-colors hover:text-blood-light"
                         onClick={() =>
-                          void run(() => api(`/api/admin/fighters?id=${f.id}`, { method: 'DELETE' }, lang), s.fighterRemoved)
+                          void run(() => api(`/api/admin/fighters?id=${f.id}&slug=${encodeURIComponent(slug)}`, { method: 'DELETE' }, lang), s.fighterRemoved)
                         }
                       >
                         {s.delShort}
@@ -813,7 +861,7 @@ function Fighters({ state, run, lang = 'fr' }: { state: TournamentState; run: Ru
   );
 }
 
-function DrawPanel({ state, run, lang = 'fr' }: { state: TournamentState; run: Run; lang?: Lang }) {
+function DrawPanel({ state, run, slug, lang = 'fr' }: { state: TournamentState; run: Run; slug: string; lang?: Lang }) {
   const s = STR[lang];
   const hasDraw = state.matches.length > 0;
   const missing = 16 - state.fighters.length;
@@ -832,7 +880,7 @@ function DrawPanel({ state, run, lang = 'fr' }: { state: TournamentState; run: R
             onClick={() => {
               if (!window.confirm(s.drawConfirm)) return;
               setBusy(true);
-              void run(() => api('/api/admin/draw', { method: 'POST' }, lang), s.groupsDrawnMsg).finally(() =>
+              void run(() => api(`/api/admin/draw?slug=${encodeURIComponent(slug)}`, { method: 'POST' }, lang), s.groupsDrawnMsg).finally(() =>
                 setBusy(false),
               );
             }}
@@ -848,7 +896,7 @@ function DrawPanel({ state, run, lang = 'fr' }: { state: TournamentState; run: R
   );
 }
 
-function DuelPanel({ state, run, phase, lang = 'fr' }: { state: TournamentState; run: Run; phase: 'group' | 'bracket'; lang?: Lang }) {
+function DuelPanel({ state, run, phase, slug, lang = 'fr' }: { state: TournamentState; run: Run; phase: 'group' | 'bracket'; slug: string; lang?: Lang }) {
   const s = STR[lang];
   const matches = state.matches.filter((m) =>
     phase === 'group' ? m.phase === 'group' : m.phase !== 'group',
@@ -884,7 +932,7 @@ function DuelPanel({ state, run, phase, lang = 'fr' }: { state: TournamentState;
     if (results.length === 0) return;
     setBusy(true);
     const ok = await run(
-      () => api('/api/admin/match', { method: 'POST', body: JSON.stringify({ results }) }, lang),
+      () => api(`/api/admin/match?slug=${encodeURIComponent(slug)}`, { method: 'POST', body: JSON.stringify({ results }) }, lang),
       s.matchesValidated(results.length),
     );
     setBusy(false);
@@ -908,7 +956,7 @@ function DuelPanel({ state, run, phase, lang = 'fr' }: { state: TournamentState;
               onClick={() => {
                 if (!window.confirm(s.bracketConfirm)) return;
                 setBusy(true);
-                void run(() => api('/api/admin/bracket', { method: 'POST' }, lang), s.qfGenerated).finally(() =>
+                void run(() => api(`/api/admin/bracket?slug=${encodeURIComponent(slug)}`, { method: 'POST' }, lang), s.qfGenerated).finally(() =>
                   setBusy(false),
                 );
               }}
@@ -979,6 +1027,7 @@ function DuelPanel({ state, run, phase, lang = 'fr' }: { state: TournamentState;
                       patch={setOne(m.id, m)}
                       run={run}
                       locked={locked}
+                      slug={slug}
                       lang={lang}
                     />
                   ))}
@@ -1004,6 +1053,7 @@ function DuelPanel({ state, run, phase, lang = 'fr' }: { state: TournamentState;
                       patch={setOne(m.id, m)}
                       run={run}
                       locked={locked}
+                      slug={slug}
                       lang={lang}
                     />
                   ))}
@@ -1032,6 +1082,7 @@ function DuelEditor({
   patch,
   run,
   locked,
+  slug,
   lang = 'fr',
 }: {
   match: Match;
@@ -1039,6 +1090,7 @@ function DuelEditor({
   patch: (p: Partial<Draft>) => void;
   run: Run;
   locked: boolean;
+  slug: string;
   lang?: Lang;
 }) {
   const s = STR[lang];
@@ -1048,7 +1100,7 @@ function DuelEditor({
     const body = payload(match, draft);
     if (!body) return;
     void run(
-      () => api('/api/admin/match', { method: 'POST', body: JSON.stringify(body) }, lang),
+      () => api(`/api/admin/match?slug=${encodeURIComponent(slug)}`, { method: 'POST', body: JSON.stringify(body) }, lang),
       s.resultValidated,
     );
   }
@@ -1638,7 +1690,7 @@ function Agenda({ run, lang = 'fr' }: { run: Run; lang?: Lang }) {
   );
 }
 
-function ResetPanel({ run, lang = 'fr' }: { run: Run; lang?: Lang }) {
+function ResetPanel({ run, slug, lang = 'fr' }: { run: Run; slug: string; lang?: Lang }) {
   const s = STR[lang];
   const [busy, setBusy] = useState(false);
 
@@ -1655,7 +1707,7 @@ function ResetPanel({ run, lang = 'fr' }: { run: Run; lang?: Lang }) {
               if (!window.confirm(s.clearResultsConfirm)) return;
               setBusy(true);
               void run(
-                () => api('/api/admin/reset', { method: 'POST', body: JSON.stringify({ target: 'results' }) }, lang),
+                () => api(`/api/admin/reset?slug=${encodeURIComponent(slug)}`, { method: 'POST', body: JSON.stringify({ what: 'results' }) }, lang),
                 s.resultsCleared,
               ).finally(() => setBusy(false));
             }}
@@ -1674,7 +1726,7 @@ function ResetPanel({ run, lang = 'fr' }: { run: Run; lang?: Lang }) {
               if (!window.confirm(s.resetAllConfirm)) return;
               setBusy(true);
               void run(
-                () => api('/api/admin/reset', { method: 'POST', body: JSON.stringify({ target: 'all' }) }, lang),
+                () => api(`/api/admin/reset?slug=${encodeURIComponent(slug)}`, { method: 'POST', body: JSON.stringify({ what: 'all' }) }, lang),
                 s.tournamentReset,
               ).finally(() => setBusy(false));
             }}
@@ -1683,6 +1735,113 @@ function ResetPanel({ run, lang = 'fr' }: { run: Run; lang?: Lang }) {
           </button>
         </div>
       </div>
+    </Section>
+  );
+}
+type AuditEntry = { id: number; at: string; actor: string; action: string; target: string | null; detail: string | null };
+
+function AuditPanel({ lang = 'fr' }: { lang?: Lang }) {
+  const s = STR[lang];
+  const [entries, setEntries] = useState<AuditEntry[] | null>(null);
+
+  useEffect(() => {
+    api('/api/admin/audit?limit=30', undefined, lang)
+      .then((d: { entries?: AuditEntry[] }) => setEntries(d.entries ?? []))
+      .catch(() => setEntries([]));
+  }, [lang]);
+
+  return (
+    <Section title={s.auditTitle}>
+      {entries === null ? (
+        <p className="text-sm text-parchment-dim">{s.loadingShort}</p>
+      ) : entries.length === 0 ? (
+        <p className="text-sm text-parchment-dim">{s.auditEmpty}</p>
+      ) : (
+        <ul className="divide-y divide-gold/10 text-sm">
+          {entries.map((e) => (
+            <li key={e.id} className="flex flex-wrap items-baseline gap-x-2 py-1.5">
+              <span className="text-[0.625rem] tabular-nums text-parchment-dim/70">{e.at}</span>
+              <span className="font-semibold text-gold">{e.actor}</span>
+              <span className="text-parchment">{e.action}</span>
+              {e.target && <span className="text-parchment-dim">{e.target}</span>}
+              {e.detail && <span className="text-[0.625rem] text-parchment-dim/70">{e.detail}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+type OverrideEntry = { sexe: 'M' | 'F'; itemId: string; item: { id: string; nameFr?: string | null; nameEn?: string | null; nom?: string | null }; updatedAt: string };
+
+function OverridesPanel({ lang = 'fr' }: { lang?: Lang }) {
+  const s = STR[lang];
+  const [rows, setRows] = useState<OverrideEntry[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState('');
+
+  async function refresh() {
+    try {
+      const d = (await api('/api/admin/catalog/overrides', undefined, lang)) as { overrides?: OverrideEntry[] };
+      setRows(d.overrides ?? []);
+    } catch {
+      setRows([]);
+    }
+  }
+
+  useEffect(() => {
+    void refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
+  async function restore(entry: OverrideEntry) {
+    if (!window.confirm(s.restoreConfirm)) return;
+    setBusy(`${entry.itemId}:${entry.sexe}`);
+    setMsg('');
+    try {
+      await api('/api/admin/catalog/restore', {
+        method: 'POST',
+        body: JSON.stringify({ itemId: entry.itemId, sexes: [entry.sexe] }),
+      }, lang);
+      setMsg(s.restored);
+      await refresh();
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : s.restoreFailed);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <Section title={s.overridesTitle}>
+      {msg && <p className="mb-3 text-sm text-gold">{msg}</p>}
+      {rows === null ? (
+        <p className="text-sm text-parchment-dim">{s.loadingShort}</p>
+      ) : rows.length === 0 ? (
+        <p className="text-sm text-parchment-dim">{s.overridesEmpty}</p>
+      ) : (
+        <ul className="divide-y divide-gold/10 text-sm">
+          {rows.map((r) => {
+            const label = r.item.nameFr ?? r.item.nameEn ?? r.item.nom ?? r.item.id;
+            return (
+              <li key={`${r.sexe}:${r.itemId}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+                <span className="flex-none border border-gold/30 px-1 text-[0.5625rem] font-bold text-gold">{r.sexe}</span>
+                <span className="text-parchment">{label}</span>
+                <span className="text-[0.625rem] tabular-nums text-parchment-dim/70">{r.updatedAt}</span>
+                <button
+                  type="button"
+                  disabled={busy === `${r.itemId}:${r.sexe}`}
+                  onClick={() => void restore(r)}
+                  className="ml-auto btn-ghost text-[0.625rem] disabled:opacity-35"
+                >
+                  {s.restore}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </Section>
   );
 }

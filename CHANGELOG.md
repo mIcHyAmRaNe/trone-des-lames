@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-08 — Garde-robe : le lien de partage restaure l'avatar complet
+
+### Corrigé
+- `Wardrobe.tsx` n'encodait que le `loadout` dans `#tenue=…`. Le sexe et le `codeVisage` (visage, cheveux, barbe, couleurs) restaient ceux du personnage par défaut : ouvrir le lien dans un autre onglet donnait un homme au visage standard, même quand la tenue avait été composée sur une femme. Le hash contient désormais `{ sexe, codeVisage, loadout }`, et l'état de l'avatar est restauré avec la tenue.
+- `src/lib/wardrobe.ts` : `encodeSharedOutfit` / `decodeSharedOutfit` centralisent l'encodage base64url et valident le contenu du hash. Les anciens liens (loadout complet) restent lisibles et retombent sur le visage par défaut du sexe M.
+- Le hash ne stocke plus les 13 champs de chaque `EquipEntry` : seulement l'id de jeu et la teinte choisie. `hydrateSharedOutfit` reconstruit les fiches complètes depuis le catalogue à l'ouverture (le slot est déjà une clé du catalogue, inutile de le répéter).
+
+### Résultat
+- Lien de partage : ~4 700 → ~190 caractères pour 10 objets (25× plus court), sans perdre le visage ni les calques.
+- `tests/wardrobe.test.ts` : aller-retour sur une tenue féminine, longueur du hash, reconstruction depuis le catalogue, compatibilité des anciens liens, hash invalide ignoré ; `npm test` et `npm run build` verts.
+
+## 2026-12-08 — Catalogue : panoplies sans éléments listés enfin extraites
+
+### Corrigé
+- `scripts/catalog-from-wiki.mjs` ignorait toute panoplie dont `elementPanoDetail` / `ElementsListe` est vide : la page était bien décomposée en rapport mais ne produisait aucune fiche. Une seule fiche est maintenant créée pour l'ensemble, avec les sprites de toutes les lignes du tableau d'images et donc toutes ses déclinaisons. Le lien wiki pointe sur la page réelle, pas sur une page de variante inexistante.
+
+### Résultat
+- Scan FR : 1 021/1 007 → 1 080/1 067 fiches ; 2 031 avec CDN. Audit : 76 → 20 CDN manquants.
+- `public/rk/catalog.json` : 2 028 → 2 147 fiches, 2 124 enrichies, 18 sans correspondance, 0 sans `zIndexCalques` parmi les correspondances. « Panoplie Cueillette campagnarde » a 6 déclinaisons (0 à 5) et « Panoplie Bucheron » 2 (0 et 1), conformément aux fiches de jeu, au lieu d'être absentes du catalogue.
+- `tests/wiki-variants.test.ts` : garde-fou sur ces deux panoplies (une seule fiche par sexe, toutes les déclinaisons) ; `npm test` et `npm run build` verts.
+
 ## 2026-12-01 — Garde-robe : couleurs distinctes pour les variantes wiki
 
 ### Corrigé
