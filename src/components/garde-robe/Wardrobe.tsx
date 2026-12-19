@@ -51,6 +51,7 @@ import {
 } from "../../lib/wardrobe";
 import ItemPicker from "./ItemPicker";
 import CatalogInfo from "./CatalogInfo";
+import ExportButton from "./ExportButton";
 
 declare global {
   interface Window {
@@ -61,7 +62,13 @@ declare global {
 /** Surface du moteur de portrait réellement utilisée par la garde-robe. */
 interface MidasEngine {
   racine: string;
-  genereApercuDepuisJSON: (json: string, apercuSeul: boolean) => HTMLElement;
+  resolution: string;
+  genereApercuDepuisJSON: (
+    json: string,
+    apercuSeul: boolean,
+    slotsMasques?: string[],
+    callback?: (holder: HTMLElement) => void,
+  ) => HTMLElement;
 }
 
 // Les calques passent par le proxy du site, pas par le CDN du jeu : un asset
@@ -224,6 +231,7 @@ const STR = {
       `Fiche de ${name} chargée · ${n} objet${n > 1 ? "s" : ""} porté${n > 1 ? "s" : ""}.`,
     nothingToExport: "Rien à exporter pour l'instant.",
     exported: "Portrait exporté en PNG.",
+    exported2x: "Portrait exporté en PNG (Zoom X2).",
     exportBlocked: "L'export a été bloqué par le navigateur.",
     filenameFallback: "personnage",
     nameOutfitFirst: "Donnez un nom à la tenue avant de l'enregistrer.",
@@ -292,6 +300,7 @@ const STR = {
       `Sheet for ${name} loaded · ${n} item${n === 1 ? "" : "s"} worn.`,
     nothingToExport: "Nothing to export yet.",
     exported: "Portrait exported as PNG.",
+    exported2x: "Portrait exported as PNG (2× zoom).",
     exportBlocked: "The browser blocked the export.",
     filenameFallback: "character",
     nameOutfitFirst: "Give the outfit a name before saving it.",
@@ -844,6 +853,42 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
     }
   }
 
+  // Midas choisit les assets @1X/@2X via son global `resolution`. On le
+  // bascule juste le temps de générer un canvas détaché en @2X, puis on le
+  // restaure dans le callback (la résolution est lue après _getFormat()).
+  function exportPng2x() {
+    const Midas = window.RAR?.Midas;
+    if (!Midas) {
+      setMessage(s.nothingToExport);
+      return;
+    }
+    const previous = Midas.resolution;
+    Midas.resolution = "_@2X";
+    const equipement = Object.values(shown).flat();
+    Midas.genereApercuDepuisJSON(
+      JSON.stringify({ ...shownAvatar, equipement }),
+      false,
+      [],
+      (holder) => {
+        Midas.resolution = previous;
+        const canvas = holder.querySelector("canvas");
+        if (!canvas) {
+          setMessage(s.exportBlocked);
+          return;
+        }
+        try {
+          const a = document.createElement("a");
+          a.download = `${avatar.login || s.filenameFallback}@2x.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+          setMessage(s.exported2x);
+        } catch {
+          setMessage(s.exportBlocked);
+        }
+      },
+    );
+  }
+
   function shareOutfit() {
     if (!catalog) return;
     const hash = encodeSharedOutfit(avatar, loadout, catalog);
@@ -1227,7 +1272,7 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
     <div className="w-full">
       {/* Sans items-start : les deux colonnes s'étirent à la hauteur de la
           rangée, sinon l'élément collant n'a aucune course de défilement. */}
-      <div className="min-h-[calc(100vh-5rem)] grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="min-h-[calc(100vh-5rem)] grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
         {/* Colonne côté portrait : le formulaire défile normalement, seule la
             carte portrait reste collante pour garder le visuel sous les yeux. */}
         <div className="min-w-0 lg:min-h-[calc(100vh-5rem)]">
@@ -1309,19 +1354,11 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
               )}
               <div className="mt-2 flex flex-col gap-2">
                 <div className="flex gap-2">
-                  <button onClick={exportPng} className={ghostSm + " flex-1"}>
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5 flex-none"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-                    </svg>
-                    {s.export}
-                  </button>
+                  <ExportButton
+                    onExport={exportPng}
+                    onExport2x={exportPng2x}
+                    lang={lang}
+                  />
                   <button
                     onClick={() => {
                       setLoadout(toLoadout(avatar.equipement, items));

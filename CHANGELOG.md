@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-19 — Garde-robe : export PNG en Zoom X2
+
+### Ajouté
+- `src/components/garde-robe/ExportButton.tsx` : bouton Exporter scindé. Le clic principal télécharge le PNG tel quel ; la flèche ouvre un menu (portail, fermeture au clic extérieur et à Échap) avec « Exporter en Zoom X2 ».
+- `Wardrobe.tsx` : `exportPng2x()` bascule `RAR.Midas.resolution` sur `_@2X` le temps de générer un canvas détaché, télécharge `<personnage>@2x.png` construit avec les assets `@2X` du CDN, puis restaure la résolution. Interface `MidasEngine` et messages FR/EN mis à jour.
+
+### Corrigé
+- Colonne portrait élargie de 300 → 340 px : le libellé « EXPORTER », l'icône et la bordure du bouton ne se chevauchent plus ; le bouton Réinitialiser respire aussi.
+
+### Résultat
+- Assets `@2X` confirmés sur le CDN (`cadreAtoutMajeur_0_@2X.png` : 200, 255 Ko contre 74 Ko en `@1X`) ; le proxy `/api/calque` accepte déjà le suffixe `@`.
+- `npm run build` et `npm test` (5/5) verts ; `/garde-robe` répond 200.
+- Limite connue : `RAR.Midas.resolution` est un global — restauré dans le callback de génération, mais un changement de tenue pendant le chargement des calques régénérerait le canvas visible en 2×. Aucun test de composant React dans le dépôt : le rendu du menu reste à vérifier en navigateur.
+
 ## 2026-12-08 — Garde-robe : le lien de partage restaure l'avatar complet
 
 ### Corrigé
