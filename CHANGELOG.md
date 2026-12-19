@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-19 — Garde-robe : retirer vêtements, équipement et décors en un clic
+
+### Ajouté
+- `Wardrobe.tsx` : bouton « Retirer vêtements et équipement » placé sur la ligne du sommaire « Aller à », à droite du scroller de catégories. Après chargement d'une fiche par username, un clic débarrasse le personnage de ses vêtements, équipements et décors (`Fonds`, `Cadres`) pour le rhabiller sans retirer chaque objet un par un.
+- `stripClothes()` ne vide pas tout le `loadout` : il ne conserve que les catégories du panneau `aria-labelledby="corps-titre"` (`Coiffures`, `Barbes`). Le `codeVisage` (yeux, visage, teints, cheveux de base) n'est jamais touché. « Réinitialiser » peut restaurer la tenue d'origine depuis `avatar.equipement`.
+- Messages FR/EN dédiés.
+
+### Résultat
+- Le scroller de catégories passe de `mt-2 w-full` à `min-w-0 flex-1` : il garde ses flèches et son défilement horizontal (ResizeObserver), le bouton prend la largeur restante avec `ml-auto flex-none whitespace-nowrap`.
+- `npm run build` et `npm test` (5/5) verts.
+- Limite connue : aucun test de composant React dans le dépôt — le clic et la mise en page de la ligne « Aller à » restent à vérifier en navigateur.
+
 ## 2026-12-19 — Garde-robe : export PNG en Zoom X2
 
 ### Ajouté

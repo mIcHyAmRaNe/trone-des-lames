@@ -267,6 +267,8 @@ const STR = {
     loadCharacter: "Charger un personnage",
     characterName: "Nom du personnage",
     loadSheet: "Charger la fiche",
+    stripClothes: "Retirer vêtements et équipement",
+    stripped: "Vêtements, équipement et décors retirés : visage, cheveux et barbe conservés.",
     sheetNote:
       "Fiche publique, consultée en lecture seule. Aucun identifiant de connexion n'est demandé.",
     myOutfits: "Mes tenues",
@@ -335,6 +337,8 @@ const STR = {
     loadCharacter: "Load a character",
     characterName: "Character name",
     loadSheet: "Load sheet",
+    stripClothes: "Remove clothes & equipment",
+    stripped: "Clothes, equipment and scenery removed: face, hair and beard kept.",
     sheetNote: "Public sheet, read-only. No login is required.",
     myOutfits: "My outfits",
     outfitName: "Outfit name",
@@ -834,6 +838,23 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
     localStorage.setItem(SEEN_KEY, JSON.stringify(next));
     setMessage(s.sheetLoaded(parsed.login, parsed.equipement?.length ?? 0));
     return true;
+  }
+
+  // Vide vêtements, équipement et décors, mais garde ce qui est réglé dans le
+  // panneau Corps : cheveux/barbe du catalogue (slots Coiffures/Barbes) et
+  // visage, yeux, teints… du codeVisage, que l'on ne touche pas. « Réinitialiser »
+  // peut tout remettre ensuite depuis avatar.equipement.
+  function stripClothes() {
+    setLoadout((current) => {
+      const next: Loadout = {};
+      for (const [slot, list] of Object.entries(current)) {
+        const kept = list.filter((e) => BODY_PICKER_CATEGORIES.has(categoryOf(e)));
+        if (kept.length) next[slot] = kept;
+      }
+      return next;
+    });
+    setHover(null);
+    setMessage(s.stripped);
   }
 
   function exportPng() {
@@ -1460,29 +1481,53 @@ export default function Wardrobe({ lang = "fr" }: { lang?: Lang }) {
             </div>
             {/* Sommaire de la famille affichée : une puce par catégorie, qui
                 amène sa carte sous la barre. Les familles d'une seule carte
-                n'en ont pas besoin. */}
-            {!needle && visibleTabCategories.length > 1 && (
-              <ArrowScroller label={s.categoriesLabel} lang={lang} className="mt-2 w-full">
-                <span className="label-caps mr-0.5 flex-none text-[0.5625rem]">
-                  {s.goTo}
-                </span>
-                {visibleTabCategories.map((key) => {
-                  const worn = entriesInCategory(loadout, key).length;
-                  return (
-                    <button
-                      key={key}
-                      onClick={() => jumpTo(key)}
-                      className="flex flex-none cursor-pointer items-center gap-1 whitespace-nowrap border border-gold/15 px-2 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-parchment-dim transition-colors hover:border-gold/40 hover:bg-gold/[0.06] hover:text-parchment"
-                    >
-                      {categoryLabel(key, lang)}
-                      {worn > 0 && (
-                        <span className="tabular-nums text-gold-light">{worn}</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </ArrowScroller>
-            )}
+                n'en ont pas besoin. Le bouton de retrait partage cette ligne. */}
+            <div className="mt-2 flex min-w-0 items-center gap-2">
+              {!needle && visibleTabCategories.length > 1 && (
+                <ArrowScroller
+                  label={s.categoriesLabel}
+                  lang={lang}
+                  className="min-w-0 flex-1"
+                >
+                  <span className="label-caps mr-0.5 flex-none text-[0.5625rem]">
+                    {s.goTo}
+                  </span>
+                  {visibleTabCategories.map((key) => {
+                    const worn = entriesInCategory(loadout, key).length;
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => jumpTo(key)}
+                        className="flex flex-none cursor-pointer items-center gap-1 whitespace-nowrap border border-gold/15 px-2 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-parchment-dim transition-colors hover:border-gold/40 hover:bg-gold/[0.06] hover:text-parchment"
+                      >
+                        {categoryLabel(key, lang)}
+                        {worn > 0 && (
+                          <span className="tabular-nums text-gold-light">{worn}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </ArrowScroller>
+              )}
+              <button
+                type="button"
+                onClick={stripClothes}
+                className={ghostSm + " ml-auto flex-none whitespace-nowrap"}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5 flex-none"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="7" r="3" />
+                  <path d="M5.5 21a6.5 6.5 0 0 1 13 0M4 4l16 16" />
+                </svg>
+                {s.stripClothes}
+              </button>
+            </div>
             {/* La ligne est toujours présente (invisible au repos) : sinon la
                 barre collante grandit à chaque survol et repousse toute la
                 grille  -  la page « vibre ». */}
